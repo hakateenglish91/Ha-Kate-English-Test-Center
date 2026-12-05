@@ -97,17 +97,253 @@ var U = [
   /* bài đọc trong bài test: [câu hỏi, phương án, đáp án] */
   read: { title: "The Unexpected Parcel", pic: "📦",
     text: "On Saturday morning, an unexpected parcel arrived at Sam's house. Sam was unwell, so he was in bed, feeling unhappy. Mum brought the parcel upstairs. It was tied up with string in a big knot. Sam tried to untie it, but the knot was too tight, so Mum helped him.\nNext, Sam began to unwrap the shiny paper. Inside was a small wooden box with a lock. \"How can I unlock it?\" asked Sam. Then he saw a tiny key stuck under the box!\nInside the box was a folded note. Sam unfolded it and read: \"Get well soon, Sam! Love from Grandpa.\" Under the note were his favourite sweets. Sam wasn't unhappy any more.",
-    q: [["Why was the parcel a surprise?",["Nobody was expecting it.","It was very big.","Sam ordered it.","It was from the shop."],0],["Why was Sam in bed?",["He was unlucky.","He was unwell.","He was tired after a party.","It was night time."],1],["What did Mum help Sam to do?",["unlock the door","unzip his coat","untie the string","unpack his bag"],2],["What did Sam do with the shiny paper?",["He folded it.","He wrapped a box in it.","He threw it away first.","He unwrapped it."],3],["How did Sam open the wooden box?",["He untied it.","He unlocked it with a tiny key.","Mum opened it with a knife.","He unzipped it."],1],["What did Sam do to the note before he read it?",["He unwrapped it.","He unpacked it.","He unfolded it.","He uncovered it."],2],["\"Sam wasn't unhappy any more.\" This means Sam felt …",["happy","unhappy","unwell","unafraid"],0]] } }
+    q: [["Why was the parcel a surprise?",["Nobody was expecting it.","It was very big.","Sam ordered it.","It was from the shop."],0],["Why was Sam in bed?",["He was unlucky.","He was unwell.","He was tired after a party.","It was night time."],1],["What did Mum help Sam to do?",["unlock the door","unzip his coat","untie the string","unpack his bag"],2],["What did Sam do with the shiny paper?",["He folded it.","He wrapped a box in it.","He threw it away first.","He unwrapped it."],3],["How did Sam open the wooden box?",["He untied it.","He unlocked it with a tiny key.","Mum opened it with a knife.","He unzipped it."],1],["What did Sam do to the note before he read it?",["He unwrapped it.","He unpacked it.","He unfolded it.","He uncovered it."],2],["\"Sam wasn't unhappy any more.\" This means Sam felt …",["happy","unhappy","unwell","unafraid"],0]] } },
+/* ===== 05/12/2026 – 3 chủ đề mới từ "Phiếu tháng 12.2026" (không làm thẻ từ: nc=1; mỗi chủ đề 3 game + 2 test: two=1) ===== */
+{ n: 10, t: "Singular – Plural", s: "y → ies · ys · s · es · ves · e + s · irregular", rule: "If a word ends in a consonant + y, change the y to an i and add -es (lady → ladies). If there is a vowel before the y, just add -s (boy → boys).", kind: "pl", nc: 1, two: 1, irr: {},
+  /* [gốc, số nhiều, nghĩa, hình, "v" = động từ (she dries)] – 18 từ của phiếu là chính (05/12 tối: cô dặn ưu tiên từ trong phiếu), thêm ít từ so sánh */
+  w: [["party","parties","những bữa tiệc","🎉"],["city","cities","những thành phố","🏙️"],["lady","ladies","những quý bà","👒","np"],["butterfly","butterflies","những con bướm","🦋"],["reply","replies","những lời hồi âm","✉️","np"],["spy","spies","những điệp viên","🕵️"],
+      ["bunny","bunnies","những chú thỏ con","🐰"],["baby","babies","những em bé","👶"],["dry","dries","(cô ấy) phơi khô","👕","v"],["strawberry","strawberries","những quả dâu tây","🍓"],["cry","cries","(em bé) khóc","😭","v"],["story","stories","những câu chuyện","📖"],
+      ["fry","fries","(bố) rán","🍳","v"],["country","countries","những đất nước","🌍"],["penny","pennies","những đồng xu penny","🪙"],["puppy","puppies","những chú chó con","🐶"],["fly","flies","những con ruồi","🪰"],["study","studies","(anh ấy) học bài","📚","v"],
+      ["family","families","những gia đình","👨‍👩‍👧"],["library","libraries","những thư viện","🏛️"],["cherry","cherries","những quả anh đào","🍒"],["battery","batteries","những cục pin","🔋"],
+      ["boy","boys","những cậu bé","👦"],["day","days","những ngày","📅","np"],["key","keys","những chiếc chìa khóa","🔑"],["toy","toys","những món đồ chơi","🧸"],["monkey","monkeys","những con khỉ","🐒"],["holiday","holidays","những kỳ nghỉ","🏖️"]],
+  sen: [["We went to two birthday [parties] last weekend.","🎉"],["London and Paris are big [cities].","🏙️"],["Three [butterflies] landed on the flowers.","🦋"],["Our dog had five [puppies].","🐶"],["Grandma read us two [stories] at bedtime.","📖"],["We picked a basket of [strawberries].","🍓"],
+        ["The twin [babies] are asleep in the pram.","👶"],["I sent ten letters and got three [replies].","✉️"],["Mum [dries] the washing on the rack.","👕"],["The baby [cries] when she is hungry.","😭"],["Dad [fries] an egg for breakfast.","🍳"],["My brother [studies] maths every evening.","📚"],
+        ["France and Spain are [countries] in Europe.","🌍"],["Two [flies] buzzed around the jam.","🪰"],["I saved ten [pennies] in my piggy bank.","🪙"],["The [monkeys] swung from tree to tree.","🐒"],["I lost my [keys] on the way home.","🔑"],["We went on two [holidays] this year.","🏖️"],
+        ["Put new [batteries] in the torch.","🔋"],["The [boys] lined up for lunch.","👦"],["Two fluffy [bunnies] are eating carrots.","🐰"],["The [spies] hid behind the curtain.","🕵️"],["Two kind [ladies] helped us cross the road.","👒"]],
+  xq: [
+    mc(2, "Spelling rule · consonant + y → ies, vowel + y → s.", "Which plural does NOT change y to ies?", ["babies", "cities", "monkeys", "parties"], 2, "🐒"),
+    mc(2, "Spelling rule · consonant + y → ies, vowel + y → s.", "Which plural does NOT change y to ies?", ["toys", "puppies", "stories", "ladies"], 0, "🧸"),
+    mc(2, "Spelling rule · consonant + y → ies, vowel + y → s.", "Why is the plural of “key” → “keys” (not “keies”)?", ["There is a vowel (e) before the y.", "Key is a short word.", "Key ends in a consonant.", "Key is irregular."], 0, "🔑"),
+    mc(2, "Spelling rule · consonant + y → ies, vowel + y → s.", "Why is the plural of “spy” → “spies”?", ["There is a consonant (p) before the y.", "There is a vowel before the y.", "Spy is irregular.", "Spy ends in -sh."], 0, "🕵️"),
+    mc(3, "Choose the sentence with the correct spelling.", "🎂", ["I had two birthday parties.", "I had two birthday partys.", "I had two birthdaies parties.", "I had two birthdays partyes."], 0, ""),
+    mc(3, "Choose the sentence with the correct spelling.", "🐰", ["The bunnys hopped over the logs.", "The bunnies hopped over the logs.", "The bunnyes hopped over the logs.", "The bunnis hopped over the logs."], 1, ""),
+    mc(3, "Choose the sentence with the correct spelling.", "🐒", ["The monkeies ate the bananas.", "The monkies ate the bananas.", "The monkeys ate the bananas.", "The monkeyes ate the bananas."], 2, ""),
+    mc(3, "Choose the sentence with the correct spelling.", "📚", ["She studys hard for her test.", "She studyes hard for her test.", "She studdies hard for her test.", "She studies hard for her test."], 3, ""),
+    mc(3, "Singular or plural? Choose the word that makes sense.", "I ate one juicy ____.", ["cherry", "cherries"], 0, "🍒"),
+    mc(3, "Singular or plural? Choose the word that makes sense.", "There are three ____ in our town.", ["library", "libraries"], 1, "🏛️"),
+    mc(3, "Singular or plural? Choose the word that makes sense.", "Every ____ in the street has a cat.", ["family", "families"], 0, "👨‍👩‍👧"),
+    mc(3, "Singular or plural? Choose the word that makes sense.", "Two ____ hopped across the grass.", ["bunny", "bunnies"], 1, "🐰"),
+    od(4, "The puppies chased the butterflies", ".", "🐶"),
+    od(4, "Two ladies picked strawberries", ".", "🍓"),
+    od(4, "The boys read stories on holiday", ".", "📖")
+  ],
+  t2: [
+    mc(1, "Part 1 · Make it plural. Choose the correct word.", "one city → two ____", ["citys", "cities", "cityes", "citties"], 1, "🏙️"),
+    mc(1, "Part 1 · Make it plural. Choose the correct word.", "one lady → two ____", ["ladies", "ladys", "ladyes", "laddies"], 0, "👒"),
+    mc(1, "Part 1 · Make it plural. Choose the correct word.", "one day → two ____", ["daies", "dayes", "days", "dais"], 2, "📅"),
+    mc(1, "Part 1 · Make it plural. Choose the correct word.", "one penny → two ____", ["pennys", "penies", "pennyes", "pennies"], 3, "🪙"),
+    mc(1, "Part 1 · Make it plural. Choose the correct word.", "one donkey → two ____", ["donkeys", "donkies", "donkeies", "donkeyes"], 0, "🫏"),
+    mc(1, "Part 1 · Make it plural. Choose the correct word.", "one dictionary → two ____", ["dictionarys", "dictionaries", "dictionarries", "dictionaryes"], 1, "📕"),
+    mc(2, "Part 2 · Which rule? Choose how we make the plural.", "factory → ?", ["change y to i, add -es", "just add -s", "add -es", "change f to v, add -es"], 0, "🏭"),
+    mc(2, "Part 2 · Which rule? Choose how we make the plural.", "valley → ?", ["change y to i, add -es", "just add -s", "add -es", "change f to v, add -es"], 1, "🏞️"),
+    mc(2, "Part 2 · Which rule? Choose how we make the plural.", "chimney → ?", ["change y to i, add -es", "just add -s", "add -es", "change f to v, add -es"], 1, "🏠"),
+    mc(2, "Part 2 · Which rule? Choose how we make the plural.", "battery → ?", ["change y to i, add -es", "just add -s", "add -es", "change f to v, add -es"], 0, "🔋"),
+    mc(2, "Part 3 · Find the root word (one).", "“diaries” – what is the singular?", ["diarie", "diary", "diar", "diarys"], 1, "📔"),
+    mc(2, "Part 3 · Find the root word (one).", "“journeys” – what is the singular?", ["journie", "journ", "journey", "journy"], 2, "🧳"),
+    mc(2, "Part 3 · Find the root word (one).", "“flies” – what is the singular?", ["flie", "fli", "flys", "fly"], 3, "🪰"),
+    mc(3, "Part 4 · Choose the word to finish the sentence.", "Mum always ____ about me when I am late.", ["worries", "worrys", "worryes", "woories"], 0, "😟"),
+    mc(3, "Part 4 · Choose the word to finish the sentence.", "The baby ____ every night.", ["crys", "cries", "cryes", "criies"], 1, "😭"),
+    mc(3, "Part 4 · Choose the word to finish the sentence.", "We saw lots of ____ on our trip to the zoo.", ["monkies", "monkeyes", "monkeys", "monkeies"], 2, "🐒"),
+    mc(3, "Part 4 · Choose the word to finish the sentence.", "There are two big toy ____ in our city.", ["factorys", "factoryes", "factoreis", "factories"], 3, "🏭"),
+    mc(3, "Part 5 · Read the story and choose the best answer.", "1. What did Lily have for her birthday?", ["two puppies", "two kittens", "two bunnies", "two monkeys"], 2, "", { pass: passH("Lily's Busy Birthday", "On Lily's birthday, her family gave her two fluffy bunnies. She named them Pip and Pop.\nIn the afternoon, three of her friends came to her party. They ate cupcakes and juicy cherries, and they played with lots of toys in the garden.\nSuddenly, the bunnies hopped away! The children looked in the bushes and under the trees. At last, Lily found them next to the strawberries – they were eating them all!\nThat night, Lily wrote about her busy day in her diary. “It was the best of all my birthdays,” she wrote.") }),
+    mc(3, "Part 5 · Read the story and choose the best answer.", "2. Which plural from the story follows the rule “vowel + y → just add -s”?", ["bunnies", "cherries", "toys", "strawberries"], 2, "", { pass: "same" }),
+    mc(3, "Part 5 · Read the story and choose the best answer.", "3. Where did Lily find Pip and Pop?", ["under the trees", "next to the strawberries", "in the bushes", "in her bedroom"], 1, "", { pass: "same" }),
+    mc(3, "Part 5 · Read the story and choose the best answer.", "4. In the story, which word is the plural of “cherry”?", ["cherrys", "cherries", "cherryes", "cheries"], 1, "", { pass: "same" }),
+    mc(3, "Part 5 · Read the story and choose the best answer.", "5. What did Lily do that night?", ["She wrote in her diary.", "She went to a library.", "She baked a cake.", "She went on a journey."], 0, "", { pass: "same" }),
+    tl(3, "spies", "🕵️"),
+    tl(3, "turkeys", "🦃"),
+    ty(4, "Part 6 · Listen and write the plural.", "one country → two …", "countries", "🌍", "countries"),
+    ty(4, "Part 6 · Listen and write the plural.", "one strawberry → lots of …", "strawberries", "🍓", "strawberries"),
+    ty(4, "Part 6 · Listen and write the word.", "Dad … chips for dinner. (fry)", "fries", "🍳", "Dad fries chips for dinner."),
+    ty(4, "Part 6 · Listen and write the plural.", "one birthday → two …", "birthdays", "🎂", "birthdays"),
+    ty(4, "Part 6 · Listen and write the plural.", "one family → two …", "families", "👨‍👩‍👧", "families"),
+    ty(4, "Part 6 · Listen and write the missing word.", "The ____ played in the playground.", "boys", "👦", "The boys played in the playground.")
+  ] },
+{ n: 11, t: "Compound words", s: "word + word = new word (no finger space!)", rule: "Two different words that can stand alone join into one new word. No finger space needed! (cow + boy = cowboy)", kind: "cw", nc: 1, two: 1,
+  /* [từ thứ 1, từ ghép, nghĩa, hình, từ thứ 2] – 18 từ đầu theo phiếu, sau đó từ PDF / PowerPoint Twinkl và từ khó hơn */
+  w: [["foot","football","bóng đá","⚽","ball"],["art","artwork","tác phẩm nghệ thuật","🎨","work"],["play","playground","sân chơi","🛝","ground"],["farm","farmyard","sân trang trại","🚜","yard"],["surf","surfboard","ván lướt sóng","🏄","board"],["cow","cowboy","chàng cao bồi","🤠","boy"],
+      ["scare","scarecrow","bù nhìn","🌾","crow"],["rain","rainbow","cầu vồng","🌈","bow"],["light","lighthouse","ngọn hải đăng","💡🏠","house"],["cup","cupcake","bánh nướng nhỏ","🧁","cake"],["pine","pineapple","quả dứa","🍍","apple"],["snow","snowman","người tuyết","⛄","man"],
+      ["lady","ladybird","con bọ rùa","🐞","bird"],["rain","raincoat","áo mưa","🧥","coat"],["butter","butterfly","con bướm","🦋","fly"],["sun","sunshine","ánh nắng","☀️","shine"],["tree","treehouse","nhà trên cây","🌳🏠","house"],["arm","armchair","ghế bành","🛋️","chair"],
+      ["earth","earthquake","động đất","🌍💥","quake"],["eye","eyeball","nhãn cầu","👁️","ball"],["pop","popcorn","bỏng ngô","🍿","corn"],["black","blackberry","quả mâm xôi đen","🫐","berry"],["basket","basketball","bóng rổ","🏀","ball"],["tooth","toothbrush","bàn chải đánh răng","🪥","brush"],
+      ["snow","snowflake","bông tuyết","❄️","flake"],["fire","fireplace","lò sưởi","🔥🧱","place"],["star","starfish","sao biển","⭐🐟","fish"],["dragon","dragonfly","con chuồn chuồn","🐉🪰","fly"],["pan","pancake","bánh kếp","🥞","cake"],["hand","handbag","túi xách","👜","bag"],
+      ["sun","sunflower","hoa hướng dương","🌻","flower"],["sea","seashell","vỏ sò","🐚","shell"],["bath","bathtub","bồn tắm","🛁","tub"],["key","keyboard","bàn phím","⌨️","board"],["gold","goldfish","cá vàng","🐠","fish"],["jelly","jellyfish","con sứa","🪼","fish"],
+      ["home","homework","bài tập về nhà","📝","work"],["bed","bedroom","phòng ngủ","🛏️","room"],["news","newspaper","tờ báo","📰","paper"],["grass","grasshopper","con châu chấu","🦗","hopper"],["birth","birthday","sinh nhật","🎂","day"],["thunder","thunderstorm","cơn giông","⛈️","storm"],
+      ["foot","footprint","dấu chân","👣","print"],["sand","sandcastle","lâu đài cát","🏖️🏰","castle"]],
+  sen: [["We play [football] on the field after school.","⚽"],["Look! There is a [rainbow] in the sky!","🌈"],["The [lighthouse] shines its light out to sea.","💡🏠"],["I put on my [raincoat] because it was raining.","🧥"],["The farmer put a [scarecrow] in the field to scare the birds.","🌾"],["A red [ladybird] landed on my hand.","🐞"],
+        ["We built a [snowman] with a carrot nose.","⛄"],["Grandad sat in his comfy [armchair].","🛋️"],["Brush your teeth with your [toothbrush].","🪥"],["We ate warm [popcorn] at the cinema.","🍿"],["A [starfish] was hiding in the rock pool.","⭐🐟"],["We found a pretty [seashell] on the beach.","🐚"],
+        ["Don't forget to do your [homework]!","📝"],["The children ran around the [playground] at break time.","🛝"],["A [grasshopper] jumped in the long grass.","🦗"],["I had a [cupcake] with pink icing.","🧁"],["A [sunflower] can grow taller than a man.","🌻"],["The ground shook in the [earthquake].","🌍💥"]],
+  xq: [
+    mc(1, "What is a compound word?", "A compound word is …", ["two words joined together to make a new word", "a word with a prefix", "a very long word", "a word that rhymes"], 0, "🧩"),
+    mc(1, "No finger space needed! Which compound word is written correctly?", "☀️", ["sun shine", "sunshine", "sun-shine", "shinesun"], 1, ""),
+    mc(1, "No finger space needed! Which compound word is written correctly?", "🧁", ["cup cake", "cakecup", "cupcake", "cup-cake"], 2, ""),
+    mc(2, "Which word is NOT a compound word?", "Choose the odd one out.", ["rainbow", "happy", "snowman", "cupcake"], 1, "🔎"),
+    mc(2, "Which word is NOT a compound word?", "Choose the odd one out.", ["teacher", "football", "ladybird", "armchair"], 0, "🔎"),
+    mc(2, "Which word is NOT a compound word?", "Choose the odd one out.", ["popcorn", "toothbrush", "garden", "starfish"], 2, "🔎"),
+    mc(2, "Which word is NOT a compound word?", "Choose the odd one out.", ["sunflower", "eyeball", "pancake", "yellow"], 3, "🔎"),
+    mc(3, "Read the clue. Choose the compound word.", "A fish shaped like a star.", ["goldfish", "starfish", "jellyfish", "sunfish"], 1, "⭐🐟"),
+    mc(3, "Read the clue. Choose the compound word.", "A coat you wear in the rain.", ["raincoat", "rainbow", "overcoat", "coatrain"], 0, "🧥"),
+    mc(3, "Read the clue. Choose the compound word.", "A brush for your teeth.", ["hairbrush", "paintbrush", "toothbrush", "brushtooth"], 2, "🪥"),
+    mc(3, "Read the clue. Choose the compound word.", "A room with a bed in it.", ["bathroom", "classroom", "bedtime", "bedroom"], 3, "🛏️"),
+    mc(3, "How many compound words are in the sentence?", "The cowboy ate a pancake in the farmyard.", ["one", "two", "three", "four"], 2, "🤠"),
+    mc(3, "How many compound words are in the sentence?", "A ladybird sat on my sunflower.", ["one", "two", "three", "none"], 1, "🐞"),
+    od(4, "The butterfly sat on the sunflower", ".", "🦋"),
+    od(4, "We found a starfish and a seashell", ".", "🐚"),
+    od(4, "I wore my raincoat to the playground", ".", "🧥")
+  ],
+  t2: [
+    mc(1, "Part 1 · Join the two words. Choose the compound word.", "lady + bird = ____", ["lady bird", "ladybird", "birdlady", "ladibird"], 1, "🐞"),
+    mc(1, "Part 1 · Join the two words. Choose the compound word.", "scare + crow = ____", ["scarecrow", "scarcrow", "scare crow", "crowscare"], 0, "🌾"),
+    mc(1, "Part 1 · Join the two words. Choose the compound word.", "pine + apple = ____", ["pinapple", "pine-apple", "pineapple", "pineaple"], 2, "🍍"),
+    mc(1, "Part 1 · Join the two words. Choose the compound word.", "butter + fly = ____", ["buterfly", "butter fly", "flybutter", "butterfly"], 3, "🦋"),
+    mc(1, "Part 1 · Join the two words. Choose the compound word.", "earth + quake = ____", ["earthquake", "erthquake", "earth quake", "earthqake"], 0, "🌍💥"),
+    mc(1, "Part 1 · Join the two words. Choose the compound word.", "grass + hopper = ____", ["grasshoper", "grasshopper", "grashopper", "grass hopper"], 1, "🦗"),
+    mc(2, "Part 2 · Which two words make the compound word?", "dragonfly", ["dragon + fly", "drag + onfly", "dra + gonfly", "dragonf + ly"], 0, "🐉🪰"),
+    mc(2, "Part 2 · Which two words make the compound word?", "surfboard", ["sur + fboard", "surf + board", "surfb + oard", "surfbo + ard"], 1, "🏄"),
+    mc(2, "Part 2 · Which two words make the compound word?", "newspaper", ["new + spaper", "newsp + aper", "news + paper", "ne + wspaper"], 2, "📰"),
+    mc(2, "Part 2 · Which two words make the compound word?", "thunderstorm", ["thun + derstorm", "thunders + torm", "thunderst + orm", "thunder + storm"], 3, "⛈️"),
+    mc(2, "Part 2 · Which two words make the compound word?", "sandcastle", ["sand + castle", "san + dcastle", "sandc + astle", "sandcas + tle"], 0, "🏖️🏰"),
+    mc(2, "Part 3 · Which word joins on to make a compound word?", "tooth + ____", ["brush", "chair", "yard", "corn"], 0, "🪥"),
+    mc(2, "Part 3 · Which word joins on to make a compound word?", "arm + ____", ["fly", "chair", "shine", "quake"], 1, "🛋️"),
+    mc(2, "Part 3 · Which word joins on to make a compound word?", "____ + corn", ["rain", "tooth", "pop", "farm"], 2, "🍿"),
+    mc(2, "Part 3 · Which word is NOT a compound word?", "Choose the odd one out.", ["keyboard", "goldfish", "bedroom", "rabbit"], 3, "🔎"),
+    mc(3, "Part 4 · Choose the compound word to finish the sentence.", "The waves knocked down our ____.", ["sandcastle", "sunflower", "earthquake", "armchair"], 0, "🏖️🏰"),
+    mc(3, "Part 4 · Choose the compound word to finish the sentence.", "We sat by the warm ____ on a cold night.", ["fireplace", "fire place", "firplace", "placefire"], 0, "🔥🧱"),
+    mc(3, "Part 4 · Choose the compound word to finish the sentence.", "My ____ is orange and swims round and round its bowl.", ["jellyfish", "starfish", "goldfish", "gold fish"], 2, "🐠"),
+    mc(3, "Part 4 · Choose the compound word to finish the sentence.", "Mum keeps her purse in her ____.", ["handbag", "hand bag", "handbagg", "bathtub"], 0, "👜"),
+    mc(3, "Part 5 · Read the story and choose the best answer.", "1. Where did Ben and Maya go?", ["to the farmyard", "to the seaside", "to the playground", "to the library"], 1, "", { pass: passH("A Day by the Sea", "In the summer holidays, Ben and Maya went to the seaside with Grandpa. The sunshine was warm and there was not one cloud in the sky.\nFirst, they built a huge sandcastle with four towers. Then Maya found a starfish and a pink seashell in a rock pool.\nAfter lunch, a surfer rode the waves on his surfboard. “I want to try that one day!” said Ben.\nIn the evening, the sky turned grey and it started to rain. Everyone put on their raincoats. On the way home, they saw a beautiful rainbow over the old lighthouse.") }),
+    mc(3, "Part 5 · Read the story and choose the best answer.", "2. What did Maya find in the rock pool?", ["a goldfish and a crab", "a starfish and a seashell", "a jellyfish", "a football"], 1, "", { pass: "same" }),
+    mc(3, "Part 5 · Read the story and choose the best answer.", "3. Why did everyone put on their raincoats?", ["It was cold.", "It started to rain.", "They went surfing.", "Grandpa told a joke."], 1, "", { pass: "same" }),
+    mc(3, "Part 5 · Read the story and choose the best answer.", "4. Which word from the story is NOT a compound word?", ["sandcastle", "lighthouse", "surfer", "sunshine"], 2, "", { pass: "same" }),
+    mc(3, "Part 5 · Read the story and choose the best answer.", "5. What did they see over the lighthouse?", ["a rainbow", "a snowflake", "an earthquake", "a scarecrow"], 0, "", { pass: "same" }),
+    tl(3, "cowboy", "🤠"),
+    tl(3, "homework", "📝"),
+    ty(4, "Part 6 · Listen and write the compound word. No finger space!", "foot + print", "footprint", "👣", "footprint"),
+    ty(4, "Part 6 · Listen and write the compound word. No finger space!", "basket + ball", "basketball", "🏀", "basketball"),
+    ty(4, "Part 6 · Listen and write the compound word. No finger space!", "snow + flake", "snowflake", "❄️", "snowflake"),
+    ty(4, "Part 6 · Listen and write the missing compound word.", "We had a party for my ____.", "birthday", "🎂", "We had a party for my birthday.")
+  ] },
+{ n: 12, t: "Extra Writing", s: "SPaG check · Rights of the Child", rule: "Write in full sentences: capital letter, full stop, the right verb, and join ideas with conjunctions (and, but, so, because, if, when).", kind: "xw", nc: 1, two: 1, w: [],
+  /* ngân hàng câu cho 3 game + Test 1 – theo phiếu Weekly SPaG Check Week 8 và tập “The importance of education and learning spaces” (UN Convention on the Rights of the Child) */
+  xq: [
+    /* cấp 1 */
+    mc(1, "Grammar · Tick the sentence which is grammatically correct.", "Which sentence is correct?", ["He go to Cubs every Thursday night.", "He goes to Cubs every Thursday night.", "He going to Cubs every Thursday night."], 1, "⚜️"),
+    mc(1, "Grammar · Choose the verb that fits.", "She ____ her teeth every morning.", ["brush", "brushes", "brushing"], 1, "🪥"),
+    mc(1, "Grammar · Choose the verb that fits.", "They ____ football on Saturdays.", ["plays", "play", "playing"], 1, "⚽"),
+    mc(1, "Grammar · Choose the verb that fits.", "My dog ____ round the garden.", ["runs", "run", "running"], 0, "🐕"),
+    mc(1, "Punctuation · Choose the sentence that is written correctly.", "Which one is correct?", ["my name is mit.", "My name is Mit.", "my Name is mit", "My name is mit"], 1, "✏️"),
+    mc(1, "Punctuation · Which word needs a capital letter?", "Last week we went to london.", ["week", "went", "london", "last"], 2, "🔠"),
+    mc(1, "Conjunctions · Choose the conjunction.", "The bus was late, ____ Mehdi called for a taxi instead.", ["because", "if", "so", "or"], 2, "🚌"),
+    mc(1, "Conjunctions · Choose the conjunction.", "I wore my coat ____ it was cold.", ["because", "so", "or", "but"], 0, "🧥"),
+    mc(1, "Conjunctions · Choose the conjunction.", "You can play outside ____ you finish your homework.", ["if", "but", "so", "or"], 0, "📝"),
+    mc(1, "Rights of the Child · Article 28.", "I have the right to an ____.", ["education", "ice cream", "holiday", "phone"], 0, "📚"),
+    mc(1, "Rights of the Child · Article 31.", "I have a right to rest, relax and ____.", ["play", "shop", "drive", "work"], 0, "🎨"),
+    mc(1, "Rights of the Child · Article 24.", "I have the right to be as ____ as possible.", ["healthy", "tall", "rich", "famous"], 0, "🍎"),
+    mc(1, "Rights of the Child · Article 19.", "I have the right to be ____ from being hurt or badly treated.", ["protected", "taken", "sent", "pushed"], 0, "🛡️"),
+    mc(1, "Rights of the Child.", "Rights belong to …", ["every child, without exception", "only some children", "only grown-ups", "only children who are good"], 0, "🧒"),
+    mc(1, "Your School in a Box · Choose the best item.", "Which item helps children learn to read?", ["storybooks", "soap", "a torch", "a first-aid kit"], 0, "📦"),
+    mc(1, "Your School in a Box · Choose the best item.", "Which item helps children stay clean and healthy?", ["soap", "crayons", "puzzles", "maps"], 0, "🧼"),
+    mc(1, "Prefixes · Find the word with a prefix.", "Which word has a prefix?", ["disobey", "garden", "happy", "jumped"], 0, "🧩"),
+    mc(1, "Prefixes · Underline the prefix.", "What is the prefix in “misbehave”?", ["mis", "be", "have", "ave"], 0, "🧩"),
+    /* cấp 2 */
+    mc(2, "Punctuation · Tick the sentence which uses speech punctuation correctly.", "Which one is correct?", ["“Gavin asked,” “Can you read me a book before bed, please?”", "“Gavin asked, Can you read me a book before bed, please?”", "Gavin asked, “Can you read me a book before bed, please?”"], 2, "💬"),
+    mc(2, "Punctuation · Tick the sentence which uses speech punctuation correctly.", "Which one is correct?", ["Mum said, “Put your shoes on.”", "Mum said, Put your shoes on.”", "“Mum said, put your shoes on.”"], 0, "💬"),
+    mc(2, "Prefixes · Underline the prefix.", "What is the prefix in “inactive”?", ["in", "act", "active", "ive"], 0, "🧩"),
+    mc(2, "Prefixes · Add a prefix to make the opposite.", "____obey (to not do what you are told)", ["dis", "un", "mis", "in"], 0, "🙅"),
+    mc(2, "Prefixes · Add a prefix to make the opposite.", "____behave (to behave badly)", ["mis", "dis", "un", "in"], 0, "😈"),
+    mc(2, "Prefixes · Add a prefix to make the opposite.", "____correct (not correct)", ["in", "mis", "dis", "un"], 0, "❌"),
+    mc(2, "Prefixes · Add a prefix to make the opposite.", "____appear (to vanish)", ["dis", "mis", "in", "un"], 0, "🪄"),
+    mc(2, "Apostrophes · Which word uses an apostrophe for possession (belonging)?", "My parents couldn't believe that Jane's test scores were so good.", ["couldn't", "Jane's", "parents", "scores"], 1, "📄"),
+    mc(2, "Apostrophes · Which word uses an apostrophe for a missing letter?", "Tom's cat isn't hungry.", ["Tom's", "cat", "isn't", "hungry"], 2, "🐈"),
+    mc(2, "Apostrophes · Choose the correct word.", "The bone belongs to the dog. It is the ____ bone.", ["dog's", "dogs", "dog"], 0, "🦴"),
+    mc(2, "Sentence types · Which one is a statement?", "Choose the statement.", ["Sam wants a burger for dinner.", "Does Sam want a burger for dinner?", "Eat your burger!", "What a big burger!"], 0, "🍔"),
+    mc(2, "Sentence types · Which one is a question?", "Choose the question.", ["The library is open.", "Is the library open?", "Open the library!", "What a big library!"], 1, "🏛️"),
+    mc(2, "Clauses · Find the subordinate clause.", "My mum gave us a torch because the power had gone out.", ["because the power had gone out", "My mum gave us", "a torch", "gave us a torch"], 0, "🔦"),
+    mc(2, "Clauses · Find the subordinate clause.", "When it stopped raining, we went to the park.", ["When it stopped raining", "we went", "to the park", "we went to the park"], 0, "🌦️"),
+    mc(2, "Barriers to learning · What is the barrier?", "Heavy rain covers the roads with water, so the children can't walk to school.", ["floods", "a language barrier", "uniforms", "disability"], 0, "🌊"),
+    mc(2, "Barriers to learning · What is the barrier?", "Ana moves to a new country. She can't understand what the teacher says.", ["a language barrier", "a physical barrier", "floods", "distance"], 0, "🗣️"),
+    mc(2, "Barriers to learning · What is the barrier?", "Leo uses a wheelchair, but his school only has stairs.", ["a physical barrier", "a language barrier", "floods", "uniforms"], 0, "♿"),
+    mc(2, "Barriers to learning · What is the barrier?", "The nearest school is 10 km away and there is no bus.", ["distance", "uniforms", "language", "floods"], 0, "🛣️"),
+    mc(2, "Build a bridge to education · Choose the best idea.", "A child lives very far from school. What could help?", ["a school bus", "a longer holiday", "a smaller pencil", "a new TV"], 0, "🌉"),
+    /* cấp 3 */
+    mc(3, "Conjunctions · Choose the best word to join the two sentences.", "I packed a torch. The power might go out. → I packed a torch ____ the power might go out.", ["because", "so", "but", "or"], 0, "🔦"),
+    mc(3, "Conjunctions · Which sentence is joined correctly with “so”?", "It was raining. We stayed inside.", ["It was raining, so we stayed inside.", "It was raining so, we stayed inside.", "So it was raining we stayed inside.", "It was raining we so stayed inside."], 0, "🌧️"),
+    mc(3, "Sentence types · Rewrite the question as a statement.", "Is the library open today?", ["The library is open today.", "Is the library open today.", "The library open today?", "Open the library today!"], 0, "🏛️"),
+    mc(3, "Sentence types · Rewrite the statement as a question.", "You have a pencil.", ["Do you have a pencil?", "Do you has a pencil?", "Have you a pencil.", "You do have a pencil."], 0, "✏️"),
+    mc(3, "Our eight resources · Finish the sentence: We chose …", "We chose soap because …", ["it keeps children clean and healthy.", "it is a toy.", "it is good for drawing.", "it helps us play football."], 0, "🧼"),
+    mc(3, "Our eight resources · Finish the sentence: We chose …", "We chose storybooks because …", ["they help children learn to read.", "they keep us warm.", "they are good to eat.", "they make light."], 0, "📚"),
+    mc(3, "Our eight resources · Finish the sentence: We chose …", "We chose a first-aid kit because …", ["it helps if someone gets hurt.", "it helps us count.", "it is fun to draw with.", "it plays music."], 0, "🩹"),
+    mc(3, "Our eight resources · Finish the sentence: We chose …", "We chose a torch because …", ["children can see when it is dark.", "it cleans our hands.", "it is a musical instrument.", "it is a comfort toy."], 0, "🔦"),
+    mc(3, "Writing check · Which sentence is written best?", "Choose the best sentence.", ["I have the right to play, so I go to Beavers every week.", "i have the right to play so i go to beavers every week", "I has the right to play, so I goes to Beavers every week.", "I have the right to play. so I go to beavers every week"], 0, "🏕️"),
+    mc(3, "Writing check · Which sentence uses all the correct punctuation?", "Choose the best sentence.", ["The teacher said, “Line up at the door, please.”", "The teacher said “line up at the door, please”", "the teacher said, “Line up at the door, please.”", "The teacher said, Line up at the door, please."], 0, "👩‍🏫"),
+    mc(3, "Spelling · Which word is spelt correctly?", "📚", ["education", "edukation", "educashun", "educatoin"], 0, ""),
+    mc(3, "Spelling · Which word is spelt correctly?", "🛡️", ["protekted", "protected", "pertected", "protectid"], 1, ""),
+    mc(3, "Spelling · Which word is spelt correctly?", "🗣️", ["langwidge", "languge", "language", "langauge"], 2, ""),
+    mc(3, "Grammar · Choose the verb that fits.", "Every child ____ the right to learn.", ["has", "have", "having"], 0, "🧒"),
+    mc(3, "Grammar · Choose the verb that fits.", "The children ____ to school by boat every day.", ["travel", "travels", "travelling"], 0, "🛶"),
+    od(3, "I have the right to an education", ".", "📚"),
+    od(3, "Children have the right to rest and play", ".", "🎨"),
+    od(3, "We learn at school and at home", ".", "🏫"),
+    /* cấp 4 – viết */
+    ty(4, "Rewrite this question as a statement.", "Does Sam want a burger for dinner?", "Sam wants a burger for dinner", "🍔"),
+    ty(4, "Rewrite this question as a statement.", "Is the classroom tidy?", "The classroom is tidy", "🧹"),
+    ty(4, "Add a prefix to make the opposite. Write the new word.", "obey → ____", "disobey", "🙅"),
+    ty(4, "Add a prefix to make the opposite. Write the new word.", "active → ____", "inactive", "🛋️"),
+    ty(4, "Write the correct form of the verb.", "He (go) ____ to Cubs every Thursday night.", "goes", "⚜️"),
+    ty(4, "Write the conjunction (and, because, if, so).", "The bus was late, ____ Mehdi called for a taxi instead.", "so", "🚌"),
+    ty(4, "Listen and write the word.", "Listen and write the word.", "education", "📚", "education"),
+    ty(4, "Listen and write the word.", "Listen and write the word.", "protected", "🛡️", "protected"),
+    ty(4, "Listen and write the word.", "Listen and write the word.", "barrier", "🚧", "barrier"),
+    ty(4, "Listen and write the word.", "Listen and write the word.", "healthy", "🍎", "healthy"),
+    od(4, "My mum gave us a torch because the power had gone out", ".", "🔦"),
+    od(4, "If it floods, children can learn on a boat", ".", "🛶"),
+    od(4, "We chose soap because it keeps us healthy", ".", "🧼")
+  ],
+  t2: [
+    mc(1, "Part A · Grammar. Choose the verb that fits.", "Mit ____ to Beavers on Mondays.", ["go", "goes", "going"], 1, "🏕️"),
+    mc(1, "Part A · Grammar. Choose the verb that fits.", "The girls ____ their homework after dinner.", ["does", "do", "doing"], 1, "📝"),
+    mc(1, "Part A · Grammar. Choose the conjunction.", "I was tired, ____ I went to bed early.", ["so", "because", "if", "or"], 0, "😴"),
+    mc(1, "Part A · Grammar. Choose the conjunction.", "We can go to the park ____ it stops raining.", ["if", "so", "but", "and"], 0, "🌦️"),
+    mc(2, "Part A · Grammar. Underline the prefix.", "What is the prefix in “disagree”?", ["dis", "agree", "gree", "di"], 0, "🧩"),
+    mc(2, "Part A · Grammar. Add a prefix to make the opposite.", "____visible (cannot be seen)", ["in", "mis", "un", "dis"], 0, "👻"),
+    mc(2, "Part A · Grammar. Find the subordinate clause.", "We stayed inside because there was a storm.", ["because there was a storm", "We stayed inside", "stayed inside", "there was"], 0, "⛈️"),
+    mc(2, "Part B · Punctuation. Which sentence uses speech punctuation correctly?", "Choose the correct sentence.", ["Dad asked, “Where are my keys?”", "Dad asked, Where are my keys?”", "“Dad asked, where are my keys?”", "Dad asked “where are my keys”"], 0, "💬"),
+    mc(2, "Part B · Punctuation. Which word uses an apostrophe for possession?", "We didn't find Ruby's hat.", ["didn't", "Ruby's", "find", "hat"], 1, "👒"),
+    mc(2, "Part B · Punctuation. Which sentence is correct?", "Choose the correct sentence.", ["On friday, ali went to bristol.", "On Friday, Ali went to Bristol.", "on Friday, Ali went to bristol.", "On Friday, ali went to Bristol"], 1, "🔠"),
+    mc(2, "Part B · Punctuation. Which one is a statement?", "Choose the statement.", ["Do you like school?", "I like school.", "Go to school!", "How big your school is!"], 1, "🏫"),
+    mc(3, "Part C · Read the story and choose the best answer.", "1. Why can't Nila walk to school in the rainy season?", ["Her school is closed.", "Floods cover the paths.", "She has no shoes.", "She is ill."], 1, "", { pass: passH("The Boat School", "Nila lives in a small village next to a big river. Every year, in the rainy season, floods cover the paths. Nila cannot walk to her school because the water is too deep.\nBut Nila does not miss her lessons. Every morning, a boat comes to her village. It is not an ordinary boat – it is a school! Inside there are desks, a board, storybooks and solar lamps, so the children can learn even when the sky is dark.\nNila's favourite subject is maths. When she grows up, she wants to be a teacher, so that every child can learn, just like her.") }),
+    mc(3, "Part C · Read the story and choose the best answer.", "2. What comes to Nila's village every morning?", ["a bus", "a boat school", "a teacher on a bike", "a helicopter"], 1, "", { pass: "same" }),
+    mc(3, "Part C · Read the story and choose the best answer.", "3. Why are there solar lamps on the boat?", ["so the children can learn when the sky is dark", "so the boat can go faster", "to keep the children warm", "to cook lunch"], 0, "", { pass: "same" }),
+    mc(3, "Part C · Read the story and choose the best answer.", "4. Which right does the boat school protect?", ["the right to an education (Article 28)", "the right to rest and play (Article 31)", "the right to a name", "the right to a holiday"], 0, "", { pass: "same" }),
+    mc(3, "Part C · Read the story and choose the best answer.", "5. Find the conjunction in: “Nila cannot walk to her school because the water is too deep.”", ["because", "cannot", "school", "deep"], 0, "", { pass: "same" }),
+    mc(3, "Part C · Read the story and choose the best answer.", "6. What does Nila want to be when she grows up?", ["a doctor", "a boat driver", "a teacher", "a farmer"], 2, "", { pass: "same" }),
+    mc(2, "Part D · Rights and barriers. Match the right.", "I have the right to be as healthy as possible. This is Article …", ["24", "28", "31", "19"], 0, "🍎"),
+    mc(2, "Part D · Rights and barriers. What is the barrier?", "Tom is blind, and his school has no books in Braille.", ["disability", "floods", "distance", "uniforms"], 0, "🦯"),
+    mc(2, "Part D · Rights and barriers. What is the barrier?", "Omar's school asks for a uniform, but his family can't afford one.", ["uniforms", "floods", "language", "distance"], 0, "👕"),
+    mc(3, "Part D · Rights and barriers. Choose the best idea to build a bridge to education.", "Ana does not speak English yet.", ["a friend or teacher who speaks her language", "more homework", "a longer school day", "a new uniform"], 0, "🌉"),
+    mc(3, "Part D · Rights and barriers. Which item would you NOT pack in a “School in a Box”?", "Choose the odd one out.", ["exercise books", "pencils", "a TV", "maths resources"], 2, "📦"),
+    od(3, "Every child has the right to learn", ".", "🧒"),
+    od(4, "We chose pencils because children need to write", ".", "✏️"),
+    od(4, "When the river floods, the boat school comes", ".", "🛶"),
+    ty(4, "Part E · Writing. Rewrite this question as a statement.", "Is Nila happy at school?", "Nila is happy at school", "😊"),
+    ty(4, "Part E · Writing. Write the correct form of the verb.", "My sister (play) ____ the recorder every day.", "plays", "🎶"),
+    ty(4, "Part E · Writing. Listen and write the word.", "Listen and write the word.", "language", "🗣️", "language"),
+    ty(4, "Part E · Writing. Listen and write the word.", "Listen and write the word.", "library", "🏛️", "library"),
+    ty(4, "Part E · Writing. Add a prefix to make the opposite. Write the new word.", "behave → ____ (to behave badly)", "misbehave", "😈")
+  ] }
+
 ];
 /* ---------- thẻ từ ---------- */
 var cards = [], books = [{ b: BOOK, u: [] }];
 U.forEach(function (u) {
   var list;
-  if (u.kind === "ph" || u.kind === "sw") list = u.w.map(function (w) { return [BOOK, String(u.n), w[0], w[1] + (u.kind === "ph" ? "  ·  " + w[3] : ""), w[2]]; });
+  if (u.kind === "xw") list = [];
+  else if (u.kind === "cw") list = u.w.map(function (w) { return [BOOK, String(u.n), w[1], w[0] + " + " + w[4] + "  ·  " + w[2], w[3]]; });
+  else if (u.kind === "ph" || u.kind === "sw") list = u.w.map(function (w) { return [BOOK, String(u.n), w[0], w[1] + (u.kind === "ph" ? "  ·  " + w[3] : ""), w[2]]; });
   else if (u.kind === "un") list = u.w.map(function (w) { return [BOOK, String(u.n), w[1], "un + " + w[0] + "  ·  " + w[2], w[3]]; });
   else list = u.w.map(function (w) { return [BOOK, String(u.n), w[1], w[0] + " + " + (u.kind === "pl" ? "plural" : u.kind === "fl" ? (/ful$/.test(w[1]) ? "ful" : "less") : u.suf) + "  ·  " + w[2], w[3]]; });
+  if (u.nc) list = [];
   cards = cards.concat(list);
-  books[0].u.push({ n: String(u.n), t: u.t, s: u.s, c: list.length });
+  books[0].u.push({ n: String(u.n), t: u.t, s: u.s, c: list.length, nc: u.nc ? 1 : 0 });
 });
 /* ---------- tiện ích ---------- */
 function rng(seed) { var a = 0; for (var i = 0; i < seed.length; i++) a = (Math.imul(a ^ seed.charCodeAt(i), 2654435761) >>> 0); a = a || 1;
@@ -122,6 +358,7 @@ function last(w) { return w[w.length - 1]; }
 function wrongForms(u, w) {
   var r = w[0], nw = w[1], L = last(r), out = [];
   if (u.kind === "un") return (w[4] || []).filter(function (x) { return x !== nw && ALL[x] !== 1; });
+  if (u.kind === "cw") { var b2 = w[4]; return uniq([r + " " + b2, r + "-" + b2, b2 + r, r + b2.slice(0, -1), r + last(r) + b2, r.slice(0, -1) + b2]).filter(function (x) { return x !== nw && !BAD.test(x) && ALLX[x] !== 1; }); }
   if (u.kind === "ed") out = [r + L + "ed", r + "t", r + "d", r + "id", nw.replace(/ed$/, "ted")];
   else if (u.kind === "ing") out = [r + L + "ing", r + "in", r + "eing", r + "ign", r + "ng"];
   else if (u.kind === "er") out = [r + L + "er", r + "ar", r + "or", r + "ur", r + "re"];
@@ -129,6 +366,7 @@ function wrongForms(u, w) {
   else if (u.kind === "pl") {
     if (u.irr[r]) out = u.irr[r].slice();
     else out = [r + "s", r + "es", r.replace(/y$/, "ies"), r.replace(/fe?$/, "ves"), r + "ys", r + "ss", r + "ses", r + "ez"];
+    if (u.cat && !u.irr[r]) { if (/fe?$/.test(r)) out.unshift(r.replace(/fe?$/, "vs"), r + "s"); if (/o$/.test(r)) out.unshift(r + "s", r + "ies"); if (/(s|x|z|sh|ch)$/.test(r)) out.unshift(r + "s", r + "ies"); }
   } else if (u.kind === "fl") {
     var suf = /ful$/.test(nw) ? "ful" : "less", base = nw.slice(0, -suf.length);
     out = suf === "ful" ? [base + "full", base.replace(/e$/, "") + "ful", base + "fol", base + "fulle"] : [base + "les", base.replace(/e$/, "") + "less", base + "lis", base + "lesse"];
@@ -136,9 +374,11 @@ function wrongForms(u, w) {
   if (u.suf) out.push(r + u.suf);
   if (u.kind === "fl") out.push(r + (/ful$/.test(nw) ? "ful" : "less"));
   if (/e$/.test(r) && u.suf) out.push(r + r.slice(-2, -1) + u.suf);
-  return out.filter(function (x) { return x !== nw && !BAD.test(x) && ALL[x] !== 1; });
+  var AL = u.two ? ALLX : ALL;
+  return out.filter(function (x) { return x !== nw && !BAD.test(x) && AL[x] !== 1; });
 }
-var ALL = {}; U.forEach(function (u) { u.w.forEach(function (w) { if (u.kind !== "ph" && u.kind !== "sw") ALL[w[1]] = 1; ALL[w[0]] = 1; }); });
+/* ALL = từ của các unit cũ (giữ nguyên câu hỏi đã có); ALLX = thêm từ của các chủ đề mới */
+var ALL = {}, ALLX = {}; U.forEach(function (u) { u.w.forEach(function (w) { if (u.kind !== "ph" && u.kind !== "sw") { ALLX[w[1]] = 1; if (!u.two) ALL[w[1]] = 1; } ALLX[w[0]] = 1; if (!u.two) ALL[w[0]] = 1; }); });
 function edSound(r) { var OV = { surprise: "/d/", tie: "/d/" }; if (OV[r]) return OV[r]; r = r.replace(/e$/, ""); var L = last(r); if (/c$/.test(r)) return "/t/"; if (L === "t" || L === "d") return "/id/"; if (/(p|k|ss|s|x|sh|ch|f|ck)$/.test(r)) return "/t/"; return "/d/"; }
 /* ---------- ngân hàng câu hỏi theo cấp độ 1–4 ---------- */
 function pools(u) {
@@ -153,19 +393,26 @@ function pools(u) {
     c = opts4(R, word, wr);
     add(1, { k: "l2w", p: "", q: "Listen and choose.", ins: "Listen and choose the correct spelling.", say: word, opts: c.opts, ans: c.ans, word: word, listen: true });
     /* 1. nhìn tranh – chọn từ */
-    var others = u.w.filter(function (x) { return x !== w; }).map(function (x) { return isWord ? x[0] : x[1]; });
+    var others = u.w.filter(function (x) { return x !== w && !(u.kind === "pl" && (x[4] === "v" || x[4] === "np" || x[5] === "np")); }).map(function (x) { return isWord ? x[0] : x[1]; });
     c = opts4(R, word, others);
-    if (/^(ed|ing|pl|ph|un)$/.test(u.kind)) add(1, { k: "p2w", p: pic, q: isWord ? "What is it?" : "Which word matches the picture?", ins: "Look at the picture and choose the word.", say: "", opts: c.opts, ans: c.ans, word: word });
+    if (/^(ed|ing|pl|ph|un|cw)$/.test(u.kind) && !(u.kind === "pl" && (w[4] === "v" || w[4] === "np" || w[5] === "np"))) add(1, { k: "p2w", p: pic, q: isWord ? "What is it?" : "Which word matches the picture?", ins: "Look at the picture and choose the word.", say: "", opts: c.opts, ans: c.ans, word: word });
     if (!isWord) {
       /* 1. gốc + hậu tố = ? */
       var sufTxt = u.kind === "pl" ? "" : (u.kind === "fl" ? (/ful$/.test(w[1]) ? "ful" : "less") : u.suf);
       c = opts4(R, w[1], wr);
-      add(1, { k: "sfill", p: pic, q: u.kind === "pl" ? "one " + w[0] + ", two ____" : u.kind === "un" ? "un + " + w[0] + " = ____" : w[0] + " + " + sufTxt + " = ____", ins: u.kind === "pl" ? "Choose the plural." : u.kind === "un" ? "Add the prefix un-. Choose the new word." : "Add the suffix. Choose the new word.", say: "", opts: c.opts, ans: c.ans, word: word });
+      var verb = u.kind === "pl" && w[4] === "v";
+      if (u.kind === "cw") add(1, { k: "sfill", p: pic, q: w[0] + " + " + w[4] + " = ____", ins: "Join the two words. Choose the compound word.", say: "", opts: c.opts, ans: c.ans, word: word });
+      else if (verb) add(1, { k: "sfill", p: pic, q: "I " + w[0] + ". → She ____.", ins: "Change y to i and add -es. Choose the word.", say: "", opts: c.opts, ans: c.ans, word: word });
+      else add(1, { k: "sfill", p: pic, q: u.kind === "pl" ? "one " + w[0] + ", two ____" : u.kind === "un" ? "un + " + w[0] + " = ____" : w[0] + " + " + sufTxt + " = ____", ins: u.kind === "pl" ? "Choose the plural." : u.kind === "un" ? "Add the prefix un-. Choose the new word." : "Add the suffix. Choose the new word.", say: "", opts: c.opts, ans: c.ans, word: word });
       /* 2. tìm từ gốc */
       var roots = u.w.filter(function (x) { return x[0] !== w[0]; }).map(function (x) { return x[0]; });
       var tricky = (u.kind === "un" ? [w[1].slice(1), "un", w[0] + last(w[0])] : [w[1].slice(0, -1), w[0] + last(w[0]), w[0].slice(0, -1)]).filter(function (x) { return x !== w[0] && x.length > 1; });
       c = opts4(R, w[0], tricky.concat(shuffle(roots, R).slice(0, 3)));
-      add(2, { k: "root", p: "", q: u.kind === "pl" ? "“" + w[1] + "” – what is the singular (one)?" : "What is the root word of “" + w[1] + "”?", ins: u.kind === "pl" ? "Choose the word for one." : "Find the root word.", say: w[1], opts: c.opts, ans: c.ans, word: word });
+      if (u.kind === "cw") {
+        var L0 = w[0].length, cut = [L0 - 2, L0 - 1, L0 + 1, L0 + 2].filter(function (i) { return i >= 2 && i <= w[1].length - 2; });
+        c = opts4(R, w[0] + " + " + w[4], cut.map(function (i) { return w[1].slice(0, i) + " + " + w[1].slice(i); }).concat([w[4] + " + " + w[0]]));
+        add(2, { k: "root", p: pic, q: "Which two words make “" + w[1] + "”?", ins: "Split the compound word into two words.", say: w[1], opts: c.opts, ans: c.ans, word: word });
+      } else add(2, { k: "root", p: "", q: verb ? "What is the root word of “" + w[1] + "”?" : u.kind === "pl" ? "“" + w[1] + "” – what is the singular (one)?" : "What is the root word of “" + w[1] + "”?", ins: u.kind === "pl" && !verb ? "Choose the word for one." : "Find the root word.", say: w[1], opts: c.opts, ans: c.ans, word: word });
     } else {
       /* 2. chữ cái / âm còn thiếu */
       if (u.kind === "ph") {
@@ -178,7 +425,7 @@ function pools(u) {
           add(2, { k: "miss", p: pic, q: gap, ins: "Which letters are missing?", say: w[0], opts: c.opts, ans: c.ans, word: word });
         }
       } else {
-        var mw = u.kind === "un" ? w[1] : w[0], i2 = (u.kind === "un" ? 2 : 1) + Math.floor(R() * Math.max(1, mw.length - (u.kind === "un" ? 4 : 3))), part = mw.substr(i2, 2);
+        var mw = u.kind === "un" || u.kind === "cw" ? w[1] : w[0], i2 = (u.kind === "un" ? 2 : 1) + Math.floor(R() * Math.max(1, mw.length - (u.kind === "un" ? 4 : 3))), part = mw.substr(i2, 2);
         c = opts4(R, part, ["ae", "ou", "ea", "ie", "oo", "ar", "er", "ur", "al", "ul"].filter(function (x) { return x !== part; }));
         add(2, { k: "miss", p: "", q: mw.slice(0, i2) + "__" + mw.slice(i2 + 2), ins: "Which letters are missing?", say: mw, opts: c.opts, ans: c.ans, word: word });
       }
@@ -192,7 +439,7 @@ function pools(u) {
       add(3, { k: "tiles", p: pic, q: "Make the word.", ins: "Listen and put the letters in order.", listen: true, say: word, tiles: t, target: word, word: word });
     }
     /* 4. nghe – viết (chính tả) */
-    add(4, { k: "type", p: pic, q: isWord ? "Listen and write the word." : "Write: " + (u.kind === "pl" ? "one " + w[0] + " → many …" : u.kind === "un" ? "un + " + w[0] : w[0] + " + " + (u.kind === "fl" ? (/ful$/.test(w[1]) ? "ful" : "less") : u.suf)), ins: "Listen and write the word.", listen: true, say: word, target: word, word: "type-" + word });
+    add(4, { k: "type", p: pic, q: isWord ? "Listen and write the word." : "Write: " + (u.kind === "cw" ? w[0] + " + " + w[4] : u.kind === "pl" && w[4] === "v" ? "she … (" + w[0] + ")" : u.kind === "pl" ? "one " + w[0] + " → many …" : u.kind === "un" ? "un + " + w[0] : w[0] + " + " + (u.kind === "fl" ? (/ful$/.test(w[1]) ? "ful" : "less") : u.suf)), ins: "Listen and write the word.", listen: true, say: word, target: word, word: "type-" + word });
   });
   /* 3. điền từ vào câu */
   (u.sen || []).concat(u.kind === "sw" ? u.w.map(function (w) { return [w[3], w[2]]; }) : []).forEach(function (s) {
@@ -222,7 +469,13 @@ function pools(u) {
     var o = Object.keys(u.mean).filter(function (k) { return k !== w[1]; }), c = opts4(R, w[1], [mm.indexOf("full") === 0 ? w[1].replace(/ful$/, "less") : w[1].replace(/less$/, "ful")].concat(shuffle(o, R)));
     P[2].push({ k: "fmean", lv: 2, young: false, p: "", q: "Which word means “" + mm + "”?", ins: "Choose the word that matches the meaning.", say: "", ask: "", opts: c.opts, ans: c.ans, word: "m-" + w[1] });
   });
-  if (u.kind === "pl") u.w.forEach(function (w) {
+  if (u.kind === "pl" && u.cat) u.w.forEach(function (w) {
+    var right = PLRULE[w[4]], no = { s: ["ys", "e"], ys: ["s"], e: ["s", "es"] }[w[4]] || [];
+    var o = Object.keys(PLRULE).filter(function (k) { return k !== w[4] && no.indexOf(k) < 0 && !(w[4] === "s" && k === "ys"); }).map(function (k) { return PLRULE[k]; });
+    var c = opts4(R, right, o);
+    P[3].push({ k: "rule", lv: 3, young: false, p: w[3], q: w[0] + " → " + w[1], ins: "Which rule makes this plural?", say: w[1], ask: w[1], opts: c.opts, ans: c.ans, word: "r-" + w[0] });
+  });
+  else if (u.kind === "pl") u.w.forEach(function (w) {
     var rule = u.irr[w[0]] ? "irregular" : (/ies$/.test(w[1]) && /y$/.test(w[0])) ? "+ ies" : (/ves$/.test(w[1]) && /fe?$/.test(w[0])) ? "+ ves" : (/(s|x|z|sh|ch)es$/.test(w[1]) && w[1] !== w[0] + "s") ? "+ es" : "+ s";
     var o = ["+ s", "+ es", "+ ies", "+ ves", "irregular"].filter(function (x) { return x !== rule; }); var c = opts4(R, rule, o);
     P[3].push({ k: "rule", lv: 3, young: false, p: w[3], q: w[0] + " → ?", ins: "How do we make the plural?", say: w[0], ask: w[0], opts: c.opts, ans: c.ans, word: "r-" + w[0] });
@@ -242,10 +495,28 @@ function pools(u) {
       var ws = u.w.map(function (x) { return x[1]; }); c = opts4(R, w[1], ws);
       P[3].push({ k: "umean2", lv: 3, young: false, p: "", q: "Which word means “" + w[5] + "”?", ins: "Choose the word that matches the meaning.", say: "", ask: "", opts: c.opts, ans: c.ans, word: "m2-" + w[1] });
     });
+  }
+  if (u.kind === "cw") u.w.forEach(function (w) {
+    var others = uniq(u.w.map(function (x) { return x[4]; })).filter(function (b) { return b !== w[4] && !REAL[w[0] + b]; });
+    var c = opts4(R, w[4], others);
+    P[3].push({ k: "join", lv: 3, young: false, p: w[3], q: w[0] + " + ____", ins: "Which word joins on to make the compound word in the picture?", say: "", ask: "", opts: c.opts, ans: c.ans, word: "j-" + w[1] });
+  });
+  {
     (u.pair || []).forEach(function (x, i) { P[3].push({ k: "upair", lv: 3, young: false, p: x[3], q: x[0].replace("___", "____"), ins: "Root word or un- word? Choose the word that makes sense.", say: "", ask: "", opts: x[1].slice(), ans: x[2], word: "p" + i }); });
     (u.ex || []).forEach(function (x, i) { P[x[0]].push({ k: "uex", lv: x[0], young: false, p: x[4], q: x[1], ins: x[1].indexOf("sentence") >= 0 ? "Choose the best sentence." : "Choose the best answer.", say: "", ask: "", opts: x[2].slice(), ans: x[3], word: "x" + i }); });
   }
+  (u.xq || []).forEach(function (q0, i) {
+    var c = JSON.parse(JSON.stringify(q0)); c.young = false; c.word = "xq" + i;
+    if (c.opts && c.opts.length > 2 && !c.keep) { var right = c.opts[c.ans]; c.opts = shuffle(c.opts, R); c.ans = c.opts.indexOf(right); }
+    mkTiles(c, R); P[c.lv].push(c);
+  });
   return P;
+}
+/* các từ ghép thật thường gặp – để câu “rain + ____” không có 2 đáp án đúng */
+var REAL = {}; ("raindrop rainfall raincoat rainbow rainforest snowball snowflake snowman snowstorm sunflower sunset sunrise sunglasses sunshine sunburn football footprint footpath playtime playground playhouse cupboard buttercup butterfly butterscotch lighthouse treehouse farmhouse farmyard houseboat boathouse armchair handbag handshake bedroom bedtime toothbrush toothpaste hairbrush starfish starlight pancake dragonfly popcorn eyeball eyebrow earthquake blackberry blackboard blackbird basketball fireplace firework firefly fireman seashell seahorse seaside bathtub bathroom sandcastle bookcase goldfish jellyfish moonlight homework artwork backyard schoolyard surfboard skateboard keyboard cowboy cowgirl scarecrow cupcake pineapple ladybird newspaper grasshopper birthday thunderstorm ballroom workroom handball eyelash horseshoe weekend classroom bookshop doorbell sunfish catfish swordfish shellfish lightbulb crowbar dayroom manhole housework seaboard seabird seaman seafish snowboard rainstorm sunday sunroom sunbird sunbow sandpaper sandstorm sandman sandboard sandfly sandbag newsroom newsman newsboy bedbug footboard footwork footman fireman firestorm fireball firehouse starboard starman handwork handprint homeroom homeboy homeplace cowbird cowman blackfly blackball birthplace earthwork panfish dragonfish basketwork bathhouse playroom playboy playwork keyhole").split(" ").forEach(function (w) { REAL[w] = 1; });
+function mkTiles(c, R) {
+  if (c.k === "tiles" && !c.tiles) { var t, n = 0; do { t = shuffle(c.target.split(""), R); } while (t.join("") === c.target && ++n < 30); c.tiles = t; }
+  if (c.k === "order" && !c.tiles) { var w = c.target.split(" "), t2, m = 0; do { t2 = shuffle(w, R); } while (t2.join(" ") === c.target && ++m < 30); c.tiles = t2; }
 }
 function pickN(P, lv, n, seed) {
   var pool = P[lv], d = lv; while (!pool.length && --d >= 1) pool = P[d];
@@ -260,12 +531,148 @@ var GAMES = [
   { n: 3, skin: "boss", name: "Game 3 · Đấu trùm Vương quốc kẹo (khó)", plan: [[8, 2], [12, 3], [10, 4]] },
   { n: 4, skin: "tug", name: "📝 Bài test cuối chủ đề (30 câu)", plan: [[6, 1], [8, 2], [8, 3], [8, 4]], test: true }
 ];
+/* ---------- Unit 10 – phần “All the rules” (05/12 tối): Game 4–6 + Test 3–5, trộn mọi quy tắc số nhiều ----------
+   Tham khảo nguồn mở: Oak National Academy Year 3/5/6 (plurals -s, -es, -ies, -ves; o → es; ngoại lệ chief, belief, cliff) và BBC Bitesize “How to spell plural nouns”.
+   w = [số ít, số nhiều, nghĩa, hình, nhóm quy tắc, "np" = không dùng câu nhìn tranh]
+   nhóm: s = just add -s · es = add -es (s, ss, sh, ch, x, z, o) · ies = consonant + y → ies · ys = vowel + y → add -s · ves = f / fe → ves · e = ends in e → add -s · irr = irregular */
+var PLRULE = { s: "just add -s", es: "add -es", ies: "change y to i, add -es", ys: "vowel + y → just add -s", ves: "change f / fe to v, add -es", e: "ends in e → just add -s", irr: "irregular (changes or stays the same)" };
+var U10MIX = { n: "10m", t: "Singular – Plural: all the rules", kind: "pl", two: 1, cat: 1,
+  irr: { child: ["childs", "childrens", "childen"], man: ["mans", "mens", "manes"], woman: ["womans", "womens", "womanes"], mouse: ["mouses", "mices", "mousees"], foot: ["foots", "feets", "footes"], tooth: ["tooths", "teeths", "toothes"],
+         goose: ["gooses", "geeses", "gooze"], person: ["peoples", "persones", "peeple"], sheep: ["sheeps", "sheepes", "sheepies"], fish: ["fishs", "fishies", "fishez"], deer: ["deers", "deeres", "deeries"], ox: ["oxes", "oxs", "oxens"] },
+  w: [["dog","dogs","những con chó","🐕","s"],["book","books","những quyển sách","📘","s"],["frog","frogs","những con ếch","🐸","s"],["apple","apples","những quả táo","🍎","s"],["star","stars","những ngôi sao","⭐","s"],["pencil","pencils","những cái bút chì","✏️","s"],
+      ["chef","chefs","những đầu bếp","👨‍🍳","s"],["cliff","cliffs","những vách đá","🏔️","s","np"],["chief","chiefs","những tù trưởng","🪶","s","np"],
+      ["bus","buses","những xe buýt","🚌","es"],["dress","dresses","những chiếc váy","👗","es"],["glass","glasses","những cái cốc thủy tinh","🥛","es"],["brush","brushes","những bàn chải","🪥","es"],["fox","foxes","những con cáo","🦊","es"],["box","boxes","những cái hộp","📦","es"],
+      ["watch","watches","những đồng hồ đeo tay","⌚","es"],["peach","peaches","những quả đào","🍑","es"],["sandwich","sandwiches","những cái bánh mì kẹp","🥪","es"],["witch","witches","những mụ phù thủy","🧙","es"],["church","churches","những nhà thờ","⛪","es"],["dish","dishes","những cái đĩa","🍽️","es"],
+      ["tomato","tomatoes","những quả cà chua","🍅","es"],["potato","potatoes","những củ khoai tây","🥔","es"],["hero","heroes","những người hùng","🦸","es"],["volcano","volcanoes","những ngọn núi lửa","🌋","es"],
+      ["party","parties","những bữa tiệc","🎉","ies"],["baby","babies","những em bé","👶","ies"],["butterfly","butterflies","những con bướm","🦋","ies"],["puppy","puppies","những chú chó con","🐶","ies"],["story","stories","những câu chuyện","📖","ies"],["city","cities","những thành phố","🏙️","ies"],
+      ["strawberry","strawberries","những quả dâu tây","🍓","ies"],["bunny","bunnies","những chú thỏ con","🐰","ies"],["country","countries","những đất nước","🌍","ies"],["spy","spies","những điệp viên","🕵️","ies"],
+      ["boy","boys","những cậu bé","👦","ys"],["toy","toys","những món đồ chơi","🧸","ys"],["key","keys","những chiếc chìa khóa","🔑","ys"],["monkey","monkeys","những con khỉ","🐒","ys"],["day","days","những ngày","📅","ys","np"],["donkey","donkeys","những con lừa","🫏","ys"],
+      ["leaf","leaves","những chiếc lá","🍃","ves"],["knife","knives","những con dao","🔪","ves"],["wolf","wolves","những con sói","🐺","ves"],["half","halves","những nửa","🌗","ves","np"],["loaf","loaves","những ổ bánh mì","🍞","ves"],["calf","calves","những con bê","🐄","ves","np"],
+      ["scarf","scarves","những chiếc khăn quàng","🧣","ves"],["elf","elves","những chú yêu tinh","🧝","ves"],["thief","thieves","những tên trộm","🦹","ves","np"],["shelf","shelves","những cái giá sách","🗄️","ves","np"],
+      ["cake","cakes","những cái bánh ngọt","🍰","e"],["bike","bikes","những chiếc xe đạp","🚲","e"],["horse","horses","những con ngựa","🐴","e"],["house","houses","những ngôi nhà","🏠","e"],["rose","roses","những bông hồng","🌹","e"],["prize","prizes","những giải thưởng","🏆","e"],["giraffe","giraffes","những con hươu cao cổ","🦒","e"],["shoe","shoes","những chiếc giày","👟","e"],
+      ["child","children","những đứa trẻ","🧒","irr","np"],["man","men","những người đàn ông","👨","irr","np"],["woman","women","những người phụ nữ","👩","irr","np"],["mouse","mice","những con chuột","🐭","irr"],["foot","feet","những bàn chân","🦶","irr"],["tooth","teeth","những cái răng","🦷","irr"],
+      ["goose","geese","những con ngỗng","🪿","irr"],["person","people","mọi người","🧑","irr","np"],["sheep","sheep","những con cừu","🐑","irr"],["fish","fish","những con cá","🐟","irr"],["deer","deer","những con hươu","🦌","irr"],["ox","oxen","những con bò đực","🐂","irr"]],
+  sen: [["The farmer has ten [sheep] in the field.","🐑"],["We bought three [loaves] of bread.","🍞"],["Autumn [leaves] are red and orange.","🍃"],["Mum packed two cheese [sandwiches].","🥪"],["I brush my [teeth] twice a day.","🦷"],["The [children] played in the snow.","🧒"],
+        ["Grandad grows [tomatoes] in the garden.","🍅"],["Two red [buses] stopped at the station.","🚌"],["The [wolves] howled at the moon.","🐺"],["We put the toys in big [boxes].","📦"],["Two little [mice] ate the cheese.","🐭"],["Please wash the [dishes] after dinner.","🍽️"],
+        ["The [horses] galloped across the field.","🐴"],["We had six [cakes] at the party.","🍰"],["In winter we wear hats and [scarves].","🧣"],["The [monkeys] swung from the trees.","🐒"],["The [heroes] saved the town!","🦸"],["My feet are cold – where are my [shoes]?","👟"],
+        ["Cut the apple into two [halves].","🌗"],["The [geese] honked by the pond.","🪿"],["Two [chefs] cooked our dinner.","👨‍🍳"],["The [giraffes] ate leaves from the tall trees.","🦒"],["We picked lots of [strawberries].","🍓"],["The [thieves] ran away with the gold.","🦹"]],
+  xq: [
+    mc(1, "Plural rules · Which rule?", "Words ending in s, ss, sh, ch, x or z make the plural by …", ["adding -es", "adding -s", "changing y to ies", "changing f to v"], 0, "📦"),
+    mc(1, "Plural rules · Which rule?", "Most words make the plural by …", ["just adding -s", "adding -es", "adding -ves", "changing the whole word"], 0, "🐕"),
+    mc(1, "Plural rules · Which rule?", "Words ending in f or fe (leaf, knife) usually …", ["change f / fe to v and add -es", "just add -s", "add -ies", "stay the same"], 0, "🍃"),
+    mc(2, "Plural rules · Which word follows the SAME rule as “fox → foxes”?", "Choose the word.", ["watch → watches", "dog → dogs", "baby → babies", "leaf → leaves"], 0, "🦊"),
+    mc(2, "Plural rules · Which word follows the SAME rule as “wolf → wolves”?", "Choose the word.", ["shelf → shelves", "chef → chefs", "bus → buses", "toy → toys"], 0, "🐺"),
+    mc(2, "Plural rules · Which word follows the SAME rule as “key → keys”?", "Choose the word.", ["donkey → donkeys", "city → cities", "box → boxes", "mouse → mice"], 0, "🔑"),
+    mc(2, "Plural rules · Which plural is irregular?", "Choose the irregular plural.", ["feet", "cakes", "dresses", "puppies"], 0, "🦶"),
+    mc(2, "Plural rules · Which word stays the SAME in the plural?", "one ____ → two ____", ["sheep", "goose", "mouse", "child"], 0, "🐑"),
+    mc(2, "Tricky! These words end in f but just add -s.", "Which plural is spelt correctly?", ["chefs", "cheves", "chevs", "chefes"], 0, "👨‍🍳"),
+    mc(2, "Tricky! Words ending in o – most add -es, but some just add -s.", "Which is correct?", ["pianos", "pianoes", "pianies", "pianoz"], 0, "🎹"),
+    mc(2, "Tricky! Words ending in o – most add -es, but some just add -s.", "Which is correct?", ["potatoes", "potatos", "potatoies", "potatoz"], 0, "🥔"),
+    mc(3, "Choose the sentence with the correct plurals.", "🍽️", ["I washed the dishes and the glasses.", "I washed the dishs and the glasss.", "I washed the dishes and the glassies.", "I washed the dishies and the glasses."], 0, ""),
+    mc(3, "Choose the sentence with the correct plurals.", "🦷", ["The mouses have sharp tooths.", "The mice have sharp teeth.", "The mices have sharp teeths.", "The mice have sharp tooths."], 1, ""),
+    mc(3, "Choose the sentence with the correct plurals.", "🍞", ["The elfs baked two loafs.", "The elves baked two loafs.", "The elves baked two loaves.", "The elfs baked two loaves."], 2, ""),
+    mc(3, "Choose the sentence with the correct plurals.", "🐴", ["The horses ate the apples.", "The horsies ate the apples.", "The horsees ate the apples.", "The horse ate the appleses."], 0, ""),
+    mc(3, "Find the mistake. Which plural is spelt WRONG?", "The boys put the toys, the boxs and the keys away.", ["boys", "toys", "boxs", "keys"], 2, "🔎"),
+    mc(3, "Find the mistake. Which plural is spelt WRONG?", "The women and children picked peaches and strawberrys.", ["women", "children", "peaches", "strawberrys"], 3, "🔎"),
+    mc(3, "Find the mistake. Which plural is spelt WRONG?", "Two wolfs chased the sheep and the geese.", ["wolfs", "sheep", "geese", "Two"], 0, "🔎"),
+    od(4, "The children ate tomatoes and sandwiches", ".", "🥪"),
+    od(4, "Two wolves chased the sheep", ".", "🐺"),
+    od(4, "The mice hid in the boxes", ".", "🐭"),
+    ty(4, "Listen and write the plural.", "one knife → two …", "knives", "🔪", "knives"),
+    ty(4, "Listen and write the plural.", "one witch → three …", "witches", "🧙", "witches"),
+    ty(4, "Listen and write the plural.", "one person → lots of …", "people", "🧑", "people")
+  ] };
+U10MIX.t3 = [
+  mc(1, "Part 1 · Make it plural. Choose the correct word.", "one fox → two ____", ["foxs", "foxes", "foxies", "foxxes"], 1, "🦊"),
+  mc(1, "Part 1 · Make it plural. Choose the correct word.", "one leaf → lots of ____", ["leafs", "leafes", "leaves", "leavs"], 2, "🍃"),
+  mc(1, "Part 1 · Make it plural. Choose the correct word.", "one child → three ____", ["children", "childs", "childrens", "childes"], 0, "🧒"),
+  mc(1, "Part 1 · Make it plural. Choose the correct word.", "one bike → two ____", ["bikies", "bikees", "bikeses", "bikes"], 3, "🚲"),
+  mc(1, "Part 1 · Make it plural. Choose the correct word.", "one monkey → two ____", ["monkeys", "monkies", "monkeies", "monkeyes"], 0, "🐒"),
+  mc(1, "Part 1 · Make it plural. Choose the correct word.", "one puppy → five ____", ["puppys", "puppies", "puppyes", "pupies"], 1, "🐶"),
+  mc(1, "Part 1 · Make it plural. Choose the correct word.", "one tomato → four ____", ["tomatos", "tomatoies", "tomatoes", "tomatoss"], 2, "🍅"),
+  mc(1, "Part 1 · Make it plural. Choose the correct word.", "one tooth → all my ____", ["tooths", "teeth", "teeths", "toothes"], 1, "🦷"),
+  mc(2, "Part 2 · Which rule? Choose how we make the plural.", "brush → brushes", ["add -es (ends in sh)", "just add -s", "change y to i, add -es", "irregular"], 0, "🪥"),
+  mc(2, "Part 2 · Which rule? Choose how we make the plural.", "knife → knives", ["just add -s", "change f / fe to v, add -es", "add -es", "irregular"], 1, "🔪"),
+  mc(2, "Part 2 · Which rule? Choose how we make the plural.", "story → stories", ["vowel + y → just add -s", "add -es", "change y to i, add -es", "irregular"], 2, "📖"),
+  mc(2, "Part 2 · Which rule? Choose how we make the plural.", "toy → toys", ["change y to i, add -es", "add -es", "irregular", "vowel + y → just add -s"], 3, "🧸"),
+  mc(2, "Part 2 · Which rule? Choose how we make the plural.", "house → houses", ["ends in e → just add -s", "add -es", "change f / fe to v, add -es", "irregular"], 0, "🏠"),
+  mc(2, "Part 2 · Which rule? Choose how we make the plural.", "goose → geese", ["just add -s", "add -es", "irregular", "ends in e → just add -s"], 2, "🪿"),
+  mc(2, "Part 3 · Odd one out. Which word does NOT follow the same rule?", "Choose the odd one out.", ["boxes", "dishes", "buses", "chefs"], 3, "🔎"),
+  mc(2, "Part 3 · Odd one out. Which word does NOT follow the same rule?", "Choose the odd one out.", ["wolves", "calves", "roses", "scarves"], 2, "🔎"),
+  mc(2, "Part 3 · Odd one out. Which word does NOT follow the same rule?", "Choose the odd one out.", ["parties", "keys", "cities", "babies"], 1, "🔎"),
+  mc(3, "Part 4 · Read the story and choose the best answer.", "1. What did Mum bake for the school fair?", ["two loaves and six cakes", "ten sandwiches", "three pies", "four pizzas"], 0, "", { pass: passH("The School Fair", "On Saturday, our school had a fair. Mum baked two loaves of bread and six cakes for the cake stall.\nMy little brother Sam wanted to win a prize. He threw three balls at the boxes and knocked them all down! He won two toy wolves.\nAt the next stall, a man with a big beard was selling scarves and gloves. Two women bought red scarves for their babies.\nIn the afternoon, the children watched a puppet show about three silly elves and some clever mice.\nWhen we got home, my feet hurt, but it was one of the best days of the year!") }),
+  mc(3, "Part 4 · Read the story and choose the best answer.", "2. What did Sam win?", ["two toy wolves", "two toy foxes", "a box of mice", "a red scarf"], 0, "", { pass: "same" }),
+  mc(3, "Part 4 · Read the story and choose the best answer.", "3. Who bought red scarves?", ["two men", "two women", "the elves", "Sam"], 1, "", { pass: "same" }),
+  mc(3, "Part 4 · Read the story and choose the best answer.", "4. Find an irregular plural in the story.", ["mice", "cakes", "boxes", "scarves"], 0, "", { pass: "same" }),
+  mc(3, "Part 4 · Read the story and choose the best answer.", "5. Which word from the story follows the rule “f → v, add -es”?", ["babies", "loaves", "balls", "toys"], 1, "", { pass: "same" }),
+  mc(3, "Part 4 · Read the story and choose the best answer.", "6. Why did the writer's feet hurt?", ["They walked a lot at the fair.", "A box fell on them.", "Sam stood on them.", "Their shoes were too small."], 0, "", { pass: "same" }),
+  tl(3, "wolves", "🐺"),
+  tl(3, "potatoes", "🥔"),
+  ty(4, "Part 6 · Listen and write the plural.", "one glass → two …", "glasses", "🥛", "glasses"),
+  ty(4, "Part 6 · Listen and write the plural.", "one thief → two …", "thieves", "🦹", "thieves"),
+  ty(4, "Part 6 · Listen and write the plural.", "one woman → three …", "women", "👩", "women"),
+  ty(4, "Part 6 · Listen and write the plural.", "one city → two …", "cities", "🏙️", "cities"),
+  ty(4, "Part 6 · Listen and write the plural.", "one prize → two …", "prizes", "🏆", "prizes")
+];
+U10MIX.t4 = [
+  mc(1, "Part 1 · Find the singular (one).", "halves → one ____", ["halve", "half", "halv", "halfs"], 1, "🌗"),
+  mc(1, "Part 1 · Find the singular (one).", "mice → one ____", ["mices", "mouses", "mouse", "mic"], 2, "🐭"),
+  mc(1, "Part 1 · Find the singular (one).", "heroes → one ____", ["hero", "heroe", "her", "heros"], 0, "🦸"),
+  mc(1, "Part 1 · Find the singular (one).", "geese → one ____", ["geese", "goose", "gees", "goos"], 1, "🪿"),
+  mc(1, "Part 1 · Find the singular (one).", "butterflies → one ____", ["butterflie", "butterfl", "butterfly", "butterflys"], 2, "🦋"),
+  mc(1, "Part 1 · Find the singular (one).", "sandwiches → one ____", ["sandwiche", "sandwich", "sandwic", "sandwichs"], 1, "🥪"),
+  mc(2, "Part 2 · Choose the correct plural for the sentence.", "We saw two big ____ on our holiday.", ["volcanos", "volcanoes", "volcanoies", "volcanoss"], 1, "🌋"),
+  mc(2, "Part 2 · Choose the correct plural for the sentence.", "The ____ cooked pancakes for us.", ["chefs", "cheves", "chefes", "chevs"], 0, "👨‍🍳"),
+  mc(2, "Part 2 · Choose the correct plural for the sentence.", "Put the books on the ____.", ["shelfs", "shelfes", "shelves", "shelvs"], 2, "🗄️"),
+  mc(2, "Part 2 · Choose the correct plural for the sentence.", "Lots of ____ came to watch the match.", ["peoples", "peopels", "people", "peeple"], 2, "🧑"),
+  mc(2, "Part 2 · Choose the correct plural for the sentence.", "We heard the bells of three ____.", ["churchs", "churches", "churchies", "churchez"], 1, "⛪"),
+  mc(2, "Part 2 · Choose the correct plural for the sentence.", "My grandma has five ____ in the garden.", ["rosies", "roseses", "roses", "rosees"], 2, "🌹"),
+  mc(3, "Part 3 · Singular or plural? Choose the word that makes sense.", "A big ____ lives in the woods.", ["wolf", "wolves"], 0, "🐺"),
+  mc(3, "Part 3 · Singular or plural? Choose the word that makes sense.", "Both my ____ are muddy.", ["foot", "feet"], 1, "🦶"),
+  mc(3, "Part 3 · Singular or plural? Choose the word that makes sense.", "There were six ____ in the field.", ["deer", "deers"], 0, "🦌"),
+  mc(3, "Part 3 · Singular or plural? Choose the word that makes sense.", "Each ____ has a red hat.", ["child", "children"], 0, "🧒"),
+  mc(3, "Part 4 · Read the story and choose the best answer.", "1. Where did the class go?", ["to a farm", "to a zoo", "to the seaside", "to a castle"], 0, "", { pass: passH("A Trip to the Farm", "Last week, our class went on a trip to Oak Tree Farm. The farmer, Mr Brown, showed us his animals.\nFirst, we fed the sheep and the geese. The geese were very noisy! Then we saw two baby calves drinking milk.\nIn the barn, there were three little mice hiding in some boxes. Lucy screamed and jumped onto a bale of hay!\nAt lunchtime, we sat under the trees and ate our sandwiches and peaches. After lunch, we picked potatoes and tomatoes in the vegetable patch.\nOn the bus home, everyone was tired, but we all had muddy feet and happy faces.") }),
+  mc(3, "Part 4 · Read the story and choose the best answer.", "2. Which animals were very noisy?", ["the sheep", "the geese", "the calves", "the mice"], 1, "", { pass: "same" }),
+  mc(3, "Part 4 · Read the story and choose the best answer.", "3. Why did Lucy scream?", ["She saw some mice.", "A goose bit her.", "She fell in the mud.", "She lost her sandwiches."], 0, "", { pass: "same" }),
+  mc(3, "Part 4 · Read the story and choose the best answer.", "4. What is the singular of “calves”?", ["calve", "calf", "calv", "calfs"], 1, "", { pass: "same" }),
+  mc(3, "Part 4 · Read the story and choose the best answer.", "5. Which plural from the story is NOT irregular?", ["geese", "mice", "feet", "boxes"], 3, "", { pass: "same" }),
+  mc(3, "Part 4 · Read the story and choose the best answer.", "6. What did they pick in the vegetable patch?", ["potatoes and tomatoes", "peaches and cherries", "strawberries", "leaves"], 0, "", { pass: "same" }),
+  od(4, "The geese and the sheep are in the field", ".", "🪿"),
+  od(4, "We picked potatoes and tomatoes", ".", "🥔"),
+  mc(3, "Part 5 · Find the mistake. Which plural is spelt WRONG?", "The babys played with the toys and the boxes.", ["babys", "toys", "boxes", "played"], 0, "🔎"),
+  mc(3, "Part 5 · Find the mistake. Which plural is spelt WRONG?", "The elves put the knifes on the shelves.", ["elves", "knifes", "shelves", "put"], 1, "🔎"),
+  ty(4, "Part 6 · Listen and write the plural.", "one potato → lots of …", "potatoes", "🥔", "potatoes"),
+  ty(4, "Part 6 · Listen and write the plural.", "one scarf → two …", "scarves", "🧣", "scarves"),
+  ty(4, "Part 6 · Listen and write the plural.", "one foot → two …", "feet", "🦶", "feet"),
+  ty(4, "Part 6 · Listen and write the plural.", "one donkey → two …", "donkeys", "🫏", "donkeys")
+];
+var GAMES5 = GAMES.slice(0, 3).concat([
+  { n: 4, skin: "tug", name: "📝 Test 1 · Kiểm tra cuối chủ đề (30 câu)", plan: [[6, 1], [8, 2], [8, 3], [8, 4]], test: true },
+  { n: 5, skin: "tug", name: "📝 Test 2 · Đề soạn sẵn có bài đọc (30 câu)", plan: [[30, 3]], test: true, fixed: true }
+]);
+var GAMES10 = GAMES.slice(0, 3).map(function (g) { var c = {}; for (var k in g) c[k] = g[k]; c.name = c.name + " · y → ies"; return c; }).concat([
+  { n: 6, skin: GAMES[0].skin, name: GAMES[0].name + " · All the rules", plan: GAMES[0].plan, optsOnly: GAMES[0].optsOnly, src: "mix" },
+  { n: 7, skin: GAMES[1].skin, name: GAMES[1].name + " · All the rules", plan: GAMES[1].plan, src: "mix" },
+  { n: 8, skin: GAMES[2].skin, name: GAMES[2].name + " · All the rules", plan: GAMES[2].plan, src: "mix" },
+  { n: 4, skin: "tug", name: "📝 Test 1 · y → ies (30 câu)", plan: [[6, 1], [8, 2], [8, 3], [8, 4]], test: true },
+  { n: 5, skin: "tug", name: "📝 Test 2 · y → ies, có bài đọc (30 câu)", plan: [[30, 3]], test: true, fixed: "t2" },
+  { n: 9, skin: "tug", name: "📝 Test 3 · All the rules (30 câu)", plan: [[6, 1], [8, 2], [8, 3], [8, 4]], test: true, src: "mix" },
+  { n: 10, skin: "tug", name: "📝 Test 4 · All the rules, bài đọc “The School Fair” (30 câu)", plan: [[30, 3]], test: true, src: "mix", fixed: "t3" },
+  { n: 11, skin: "tug", name: "📝 Test 5 · All the rules, bài đọc “A Trip to the Farm” (30 câu)", plan: [[30, 3]], test: true, src: "mix", fixed: "t4" }
+]);
+U.forEach(function (u) { if (u.two) u.games = GAMES5; if (u.t2) samePass(u.t2); if (u.n === 10) { u.games = GAMES10; u.mix = U10MIX; } });
+samePass(U10MIX.t3); samePass(U10MIX.t4);
+U10MIX.w.forEach(function (w) { ALLX[w[0]] = 1; ALLX[w[1]] = 1; });
+/* { pass: "same" } = dùng lại đoạn đọc của câu trước */
+function samePass(list) { var lp = ""; list.forEach(function (q) { if (q.pass === "same") q.pass = lp; else if (q.pass) lp = q.pass; }); }
 function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 function readQs(u) {
   var r = u.read, pass = "<b>" + esc(r.title) + "</b>" + r.text.split("\n").map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("");
   return r.q.map(function (x, i) { return { k: "read", lv: 3, young: false, p: "", pass: pass, q: (i + 1) + ". " + x[0], ins: "Read the story and choose the best answer.", say: "", ask: "", opts: x[1].slice(), ans: x[2], word: "rd" + i }; });
 }
 function build(u, g) {
+  if (g.src && u[g.src]) u = u[g.src];
+  if (g.fixed) { var fk = g.fixed === true ? "t2" : g.fixed; if (u[fk]) return buildX({ n: "u" + u.n + (fk === "t2" ? "" : fk), qs: u[fk] }); }
   var P = pools(u), out = [];
   if (g.optsOnly) [1, 2].forEach(function (lv) { P[lv] = P[lv].filter(function (q) { return q.opts; }); });
   /* bài test có bài đọc: bớt câu các cấp để vẫn đủ 30 câu, bài đọc đặt sau phần cấp 3 */
@@ -297,7 +704,7 @@ var UNSTORY = passH("The Muddled Wizard", "A naughty wizard has moved un- to the
 var TROLL = passH("How to Trap a Troll", "You will need: a big net, a strong rope, three cheese sandwiches and a torch.\n1. First, find a bridge where a troll lives. Listen for loud snoring!\n2. Next, put the sandwiches in a line on the bridge.\n3. Then, hide behind a tree and stay very quiet.\n4. When the troll comes out to eat the sandwiches, quickly throw the net over it.\n5. Finally, tie the net with the rope and shine your torch to check your troll.");
 var LETTER = passH("A letter to Mrs Green", "14 Oak Lane, Bristol, BS1 4AB\n15th September 2026\nDear Mrs Green,\nI am writing to say sorry that my homework is late. Last night, a giant snail slid across my book and left sticky slime on every page! I will write it again tonight.\nYours sincerely,\nLeo");
 var XT = [
-{ book: BOOK, n: "R9", lab: "⭐ Review", t: "Prefix un- · Ôn tập", s: "un-", name: "⭐ Review test · Prefix un- (40 câu)", qs: [
+{ book: BOOK, n: "R9", after: 9, lab: "⭐ Review", t: "Prefix un- · Ôn tập", s: "un-", name: "⭐ Review test · Prefix un- (40 câu)", qs: [
   /* Part 1 – un- machine */
   mc(1, "Part 1 · The un- machine adds un- to a word. Choose the new word.", "un + true = ____", ["untrue", "untru", "unntrue", "ontrue"], 0, "⚙️"),
   mc(1, "Part 1 · The un- machine adds un- to a word. Choose the new word.", "un + usual = ____", ["unusal", "unusual", "unnusual", "unuseful"], 1, "⚙️"),
@@ -410,8 +817,7 @@ function buildX(x) {
   return x.qs.map(function (q, i) {
     var c = JSON.parse(JSON.stringify(q)); c.i = i; c.young = false; c.word = "x" + x.n + "-" + i;
     if (c.opts && c.opts.length > 2 && !c.keep) { var right = c.opts[c.ans]; c.opts = shuffle(c.opts, R); c.ans = c.opts.indexOf(right); }
-    if (c.k === "tiles") { var t, n = 0; do { t = shuffle(c.target.split(""), R); } while (t.join("") === c.target && ++n < 30); c.tiles = t; }
-    if (c.k === "order") { var w = c.target.split(" "), t2, m = 0; do { t2 = shuffle(w, R); } while (t2.join(" ") === c.target && ++m < 30); c.tiles = t2; }
+    mkTiles(c, R);
     return c;
   });
 }
@@ -419,19 +825,46 @@ var XKEY = {};
 XT.forEach(function (x) {
   var key = "ss|" + x.book + "|" + x.n, bk = books.filter(function (b) { return b.b === x.book; })[0];
   if (!bk) { bk = { b: x.book, u: [] }; books.push(bk); }
-  bk.u.push({ n: x.n, t: x.t, s: x.s, c: x.qs.length, lab: x.lab, go: 1 });
+  var tile = { n: x.n, t: x.t, s: x.s, c: x.qs.length, lab: x.lab, go: 1 }, at = -1;
+  if (x.after != null) bk.u.forEach(function (v, i) { if (String(v.n) === String(x.after)) at = i + 1; });
+  if (at >= 0) bk.u.splice(at, 0, tile); else bk.u.push(tile);
   x.games = [{ n: 1, skin: "tug", name: x.name, plan: [[x.qs.length, 3]], test: true }];
   XKEY[key] = x;
 });
 /* ---------- gắn vào hệ thống game sẵn có ---------- */
 var GS = window.HKGS;
 if (GS) {
-  U.forEach(function (u) { GS.SPEC["ss|" + BOOK + "|" + u.n] = { title: u.t, sound: u.s, games: GAMES, ss: true }; });
+  U.forEach(function (u) { GS.SPEC["ss|" + BOOK + "|" + u.n] = { title: u.t, sound: u.s, games: u.games || GAMES, ss: true }; });
   Object.keys(XKEY).forEach(function (k) { GS.SPEC[k] = { title: XKEY[k].t, sound: XKEY[k].s, games: XKEY[k].games, ss: true, xt: true }; });
   var oBuild = GS.build;
   GS.build = function (key, game) { if (XKEY[key]) return buildX(XKEY[key]); var u = unitOfKey(key); return u ? build(u, game) : oBuild.apply(this, arguments); };
 }
 if (window.HKG && window.HKG.count) { var oc = window.HKG.count; window.HKG.count = function (x) { return x && x.k === "ss" ? 3 : oc(x); }; }
 if (typeof document !== "undefined" && !document.getElementById("ss-pass-css")) { var st = document.createElement("style"); st.id = "ss-pass-css"; st.textContent = ".gpass{background:#fff8e1;color:#3b2a10;border-radius:14px;padding:12px 14px;margin:0 0 10px;text-align:left;font-size:1rem;line-height:1.6;max-height:42vh;overflow:auto}.gpass b{display:block;font-size:1.1rem;margin-bottom:4px;color:#b2342a}.gpass p{margin:0 0 6px}@media (max-width:520px){.gpass{font-size:.95rem;max-height:36vh}}"; document.head.appendChild(st); }
+/* ---------- chủ đề không có thẻ từ (nc) và có 2 bài test: sửa ô trên trang mà không cần sửa index.html ---------- */
+var NC = {}; books[0].u.forEach(function (x, i) { if (x.nc) { var u = U.filter(function (v) { return String(v.n) === String(x.n); })[0]; NC[i] = { s: x.s, g: (u.games || GAMES).filter(function (g) { return !g.test; }).length, t: (u.games || GAMES).filter(function (g) { return g.test; }) }; } });
+function ssPatch() {
+  var fb = document.getElementById("fBooks");
+  if (fb) Object.keys(NC).forEach(function (i) {
+    var a = fb.querySelector('a.unit[data-arg="ss~0~' + i + '"]'), uc = a && a.querySelector(".uc");
+    if (uc && !uc.getAttribute("data-ss")) { uc.setAttribute("data-ss", "1"); uc.textContent = "🎮 " + NC[i].g + " game · 📝 " + NC[i].t.length + " test · " + NC[i].s; }
+  });
+  var ua = document.getElementById("uActs"), t1 = ua && ua.querySelector('a[data-go="play"][data-arg^="ss~0~"][data-arg$="~4"]');
+  if (!t1 || ua.querySelector(".ss-tx")) return;
+  var arg = t1.getAttribute("data-arg").replace(/~4$/, ""), m = /^ss~0~(\d+)$/.exec(arg), x = m && NC[m[1]]; if (!x) return;
+  var cc = ua.querySelector('a[data-go="cards"]'); if (cc) cc.parentNode.removeChild(cc);
+  var prev = t1;
+  x.t.forEach(function (g, k) {
+    var c = k === 0 ? t1 : t1.cloneNode(true); c.className += " ss-tx"; c.setAttribute("data-arg", arg + "~" + g.n);
+    var nm = g.name.replace(/^📝\s*/, ""), b = nm.split(" · ")[0], rest = nm.slice(b.length + 3);
+    c.querySelector("b").textContent = b; var sp = c.querySelectorAll("span"); if (sp[1]) sp[1].textContent = rest || "30 câu";
+    if (k > 0) { prev.parentNode.insertBefore(c, prev.nextSibling); prev = c; }
+  });
+  Array.prototype.forEach.call(ua.querySelectorAll('a[data-go="games"]'), function (a) { var sp = a.querySelectorAll("span"); if (sp[1]) sp[1].textContent = x.g + " game luyện tập, từ dễ đến khó"; });
+}
+if (typeof document !== "undefined" && window.MutationObserver) {
+  var ssBusy = false;
+  new MutationObserver(function () { if (ssBusy) return; ssBusy = true; setTimeout(function () { ssBusy = false; try { ssPatch(); } catch (e) {} }, 0); }).observe(document.documentElement, { childList: true, subtree: true });
+}
 window.HKSS = { folder: { k: "ss", n: "Supersonic", e: "UK Phonics · Spelling Friends", c: 6 }, books: books, cards: cards, units: U, build: build, games: GAMES, pools: pools };
 })();
