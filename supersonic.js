@@ -329,7 +329,8 @@ var U = [
     ty(4, "Part E · Writing. Listen and write the word.", "Listen and write the word.", "language", "🗣️", "language"),
     ty(4, "Part E · Writing. Listen and write the word.", "Listen and write the word.", "library", "🏛️", "library"),
     ty(4, "Part E · Writing. Add a prefix to make the opposite. Write the new word.", "behave → ____ (to behave badly)", "misbehave", "😈")
-  ] }
+  ] },
+{ n: 13, t: "Adding -ing", s: "just add · drop e · ie → y · y · double · ic → ick", rule: "Most verbs: just add -ing. Silent e: drop the e. ie: change to y. Short CVC words: double the last letter (not w, x, y). -ic: add k.", kind: "ing", suf: "ing", nc: 1, two: 1, ig: 1, w: [] }
 
 ];
 /* ---------- thẻ từ ---------- */
@@ -359,6 +360,7 @@ function wrongForms(u, w) {
   var r = w[0], nw = w[1], L = last(r), out = [];
   if (u.kind === "un") return (w[4] || []).filter(function (x) { return x !== nw && ALL[x] !== 1; });
   if (u.kind === "cw") { var b2 = w[4]; return uniq([r + " " + b2, r + "-" + b2, b2 + r, r + b2.slice(0, -1), r + last(r) + b2, r.slice(0, -1) + b2]).filter(function (x) { return x !== nw && !BAD.test(x) && ALLX[x] !== 1; }); }
+  if (u.ig) return igWrong(w);
   if (u.kind === "ed") out = [r + L + "ed", r + "t", r + "d", r + "id", nw.replace(/ed$/, "ted")];
   else if (u.kind === "ing") out = [r + L + "ing", r + "in", r + "eing", r + "ign", r + "ng"];
   else if (u.kind === "er") out = [r + L + "er", r + "ar", r + "or", r + "ur", r + "re"];
@@ -395,7 +397,7 @@ function pools(u) {
     /* 1. nhìn tranh – chọn từ */
     var others = u.w.filter(function (x) { return x !== w && !(u.kind === "pl" && (x[4] === "v" || x[4] === "np" || x[5] === "np")); }).map(function (x) { return isWord ? x[0] : x[1]; });
     c = opts4(R, word, others);
-    if (/^(ed|ing|pl|ph|un|cw)$/.test(u.kind) && !(u.kind === "pl" && (w[4] === "v" || w[4] === "np" || w[5] === "np"))) add(1, { k: "p2w", p: pic, q: isWord ? "What is it?" : "Which word matches the picture?", ins: "Look at the picture and choose the word.", say: "", opts: c.opts, ans: c.ans, word: word });
+    if (/^(ed|ing|pl|ph|un|cw)$/.test(u.kind) && !(u.kind === "pl" && (w[4] === "v" || w[4] === "np" || w[5] === "np")) && !(u.ig && w[5] === "np")) add(1, { k: "p2w", p: pic, q: isWord ? "What is it?" : "Which word matches the picture?", ins: "Look at the picture and choose the word.", say: "", opts: c.opts, ans: c.ans, word: word });
     if (!isWord) {
       /* 1. gốc + hậu tố = ? */
       var sufTxt = u.kind === "pl" ? "" : (u.kind === "fl" ? (/ful$/.test(w[1]) ? "ful" : "less") : u.suf);
@@ -663,6 +665,168 @@ var GAMES10 = GAMES.slice(0, 3).map(function (g) { var c = {}; for (var k in g) 
 U.forEach(function (u) { if (u.two) u.games = GAMES5; if (u.t2) samePass(u.t2); if (u.n === 10) { u.games = GAMES10; u.mix = U10MIX; } });
 samePass(U10MIX.t3); samePass(U10MIX.t4);
 U10MIX.w.forEach(function (w) { ALLX[w[0]] = 1; ALLX[w[1]] = 1; });
+/* ---------- Unit 13 · Adding -ing: all the rules (13/12/2026) ----------
+   Cô yêu cầu: Game 1 = just add -ing + silent e · Game 2 = ie → y + words ending in y (dùng hết 18 từ phiếu “ending in y and add ing”) · Game 3 = double the last letter (trừ w, x, y) + -ic → ick.
+   3 bài test trộn mọi quy tắc: Test 1 dễ, Test 2 vừa, Test 3 khó. Không thẻ từ.
+   w = [gốc, -ing, nghĩa, hình, nhóm, "np" = không dùng câu nhìn tranh]
+   nhóm: add = just add · e = drop the e · ee = ends in ee, just add · ie = ie → y · y = consonant + y, just add · vy = vowel + y · dbl = double · wxy = w/x/y, no double · ic = add k */
+var IGRULE = { add: "just add -ing", ee: "just add -ing", y: "just add -ing", vy: "just add -ing", wxy: "just add -ing", e: "drop the e, add -ing", ie: "change ie to y, add -ing", dbl: "double the last letter, add -ing", ic: "add k, then add -ing" };
+var IGLAB = ["just add -ing", "drop the e, add -ing", "change ie to y, add -ing", "double the last letter, add -ing", "add k, then add -ing"];
+/* từ có thật – không được làm phương án sai (VD hop → “hoping” là từ đúng của hope) */
+var REALW = {}; "hoping hopping ridding planing taping tapping filing filling dining dinning pining pinning robing robbing siting wining tiding marring parting fling coping caring starring staring bating batting biding bidding string sing ring bring king ping wing ding".split(" ").forEach(function (x) { REALW[x] = 1; });
+var IGW = {};
+function igWrong(w) {
+  var r = w[0], nw = w[1], t = w[4], L = last(r), p = r.slice(0, -1), out;
+  if (t === "e") out = [r + "ing", p + last(p) + "ing", p + "in", r + "ng"];
+  else if (t === "ee") out = [p + "ing", r + "in", r + "eing", r + "ng"];
+  else if (t === "ie") out = [r + "ing", p + "ing", r.slice(0, -2) + "yeing", r.slice(0, -2) + "ing"];
+  else if (t === "y") out = [p + "iing", p + "ieing", p + "ing", r + "ying", r + "in"];
+  else if (t === "vy") out = [p + "iing", p + "ing", r + "ying", r + "in", r + "eing"];
+  else if (t === "dbl") out = [r + "ing", r + L + L + "ing", r + L + "in", r + "eing"];
+  else if (t === "wxy") out = [r + L + "ing", r + "eing", r + "in", r + L + "in"];
+  else if (t === "ic") out = [r + "ing", r + "cing", r + "keing", r + "kin"];
+  else out = [r + L + "ing", r + "eing", r + "in", r + "ign"];
+  return uniq(out).filter(function (x) { return x !== nw && !BAD.test(x) && ALLX[x] !== 1 && IGW[x] !== 1 && REALW[x] !== 1; });
+}
+/* câu hỏi “How do you add -ing to …?” cho từng từ */
+function igRuleQs(list, lv) {
+  return list.map(function (w, i) {
+    var right = IGRULE[w[4]], others = IGLAB.filter(function (x) { return x !== right; });
+    others.splice(i % others.length, 1);
+    return mc(lv, "Spelling rule · How do you add -ing?", "“" + w[0] + "” → “" + w[1] + "”. Which rule?", [right].concat(others), 0, w[3]);
+  });
+}
+var IG1 = { n: "13a", t: "Adding -ing · just add & drop the e", kind: "ing", suf: "ing", two: 1, ig: 1,
+  w: [["walk","walking","đi bộ","🚶","add"],["sleep","sleeping","ngủ","😴","add"],["read","reading","đọc","📖","add"],["eat","eating","ăn","🍽️","add"],["sing","singing","hát","🎤","add"],["look","looking","nhìn","👀","add"],
+      ["help","helping","giúp đỡ","🤝","add"],["paint","painting","vẽ, sơn","🎨","add"],["cook","cooking","nấu ăn","🍳","add","np"],["rain","raining","mưa","🌧️","add"],["shout","shouting","hét to","📢","add"],["climb","climbing","leo trèo","🧗","add"],
+      ["wash","washing","rửa, giặt","🧼","add"],["teach","teaching","dạy học","🧑‍🏫","add"],["fish","fishing","câu cá","🎣","add"],["open","opening","mở","🔓","add","np"],["visit","visiting","thăm","🏡","add","np"],["listen","listening","nghe","👂","add"],
+      ["answer","answering","trả lời","🙋","add","np"],["wonder","wondering","tự hỏi","🤔","add","np"],["explain","explaining","giải thích","🧑‍🏫","add","np"],["remember","remembering","nhớ","🧠","add","np"],
+      ["make","making","làm","🛠️","e","np"],["write","writing","viết","✍️","e"],["bake","baking","nướng bánh","🧁","e"],["smile","smiling","mỉm cười","😊","e"],["dance","dancing","nhảy múa","💃","e"],["skate","skating","trượt băng","⛸️","e"],
+      ["hide","hiding","trốn","🙈","e"],["shine","shining","chiếu sáng","☀️","e"],["drive","driving","lái xe","🚗","e"],["slide","sliding","trượt (cầu trượt)","🛝","e"],["share","sharing","chia sẻ","🍕","e","np"],["chase","chasing","đuổi theo","🐕","e","np"],
+      ["come","coming","đến","👋","e","np"],["give","giving","cho, tặng","🎁","e"],["take","taking","lấy, cầm","✋","e","np"],["invite","inviting","mời","💌","e"],["decide","deciding","quyết định","🤷","e","np"],["believe","believing","tin","🙏","e","np"],
+      ["prepare","preparing","chuẩn bị","🥗","e","np"],["surprise","surprising","làm ngạc nhiên","🎉","e","np"],["close","closing","đóng","🚪","e","np"],["breathe","breathing","thở","🌬️","e","np"],
+      ["see","seeing","nhìn thấy","👁️","ee","np"],["agree","agreeing","đồng ý","👍","ee"]],
+  sen: [["Dad is [walking] the dog in the park.","🐕"],["Shh! The baby is [sleeping].","😴"],["I am [reading] a book about dinosaurs.","📖"],["We are [painting] a big rainbow.","🎨"],["It is [raining], so take your umbrella.","🌧️"],
+        ["Mum is [baking] a chocolate cake.","🧁"],["She is [writing] a letter to Grandma.","✍️"],["The children are [dancing] at the party.","💃"],["Look! The sun is [shining].","☀️"],["Ben is [hiding] behind the tree.","🙈"],
+        ["We are [skating] on the ice.","⛸️"],["Dad is [driving] us to school.","🚗"],["Are you [coming] to my party?","🎈"],["Tom is [smiling] at the camera.","😊"],["We are [inviting] ten friends to the picnic.","💌"],
+        ["I can't hear you – I'm [listening] to music.","🎧"],["Are you [seeing] Grandma this weekend?","👵"],["The teacher is [explaining] the spelling rule.","🧑‍🏫"],["Jack is [climbing] the tall tree.","🧗"],["Lily is [visiting] her cousins in London.","🏡"]],
+  xq: [
+    mc(1, "Spelling rule · Choose the right rule.", "Most verbs: walk → walking. What do you do?", ["just add -ing", "drop the last letter, add -ing", "double the last letter, add -ing"], 0, "🚶"),
+    mc(1, "Spelling rule · Choose the right rule.", "Words ending in a silent e: make → making. What do you do?", ["drop the e, add -ing", "keep the e, add -ing", "double the e, add -ing"], 0, "🛠️"),
+    mc(2, "Odd one out · Which -ing word still has its e?", "Choose the word that keeps the e.", ["seeing", "making", "smiling", "dancing"], 0, "👁️"),
+    mc(2, "Odd one out · Which word does NOT drop the e?", "Choose the odd one out.", ["agreeing", "hiding", "sliding", "sharing"], 0, "👍"),
+    mc(3, "Find the mistake · Which word is spelt WRONG?", "We were danceing and singing at the party.", ["danceing", "singing", "were", "party"], 0, "🔎"),
+    mc(3, "Find the mistake · Which word is spelt WRONG?", "Mum is bakeing a cake and Dad is cooking.", ["bakeing", "cooking", "cake", "Mum"], 0, "🔎"),
+    mc(3, "Find the mistake · Which word is spelt WRONG?", "I was writting a story while it was raining.", ["writting", "raining", "story", "while"], 0, "🔎"),
+    mc(3, "Find the mistake · Which word is spelt WRONG?", "We are openning the presents and eating cake.", ["openning", "eating", "presents", "cake"], 0, "🔎"),
+    od(3, "We are walking to school", ".", "🚶"),
+    od(4, "Mum is baking a cake for my birthday", ".", "🎂"),
+    ty(4, "Write the -ing form.", "come → ____", "coming", "👋"),
+    ty(4, "Write the -ing form.", "believe → ____", "believing", "🙏"),
+    ty(4, "Write the -ing form.", "agree → ____", "agreeing", "👍"),
+    ty(4, "Write the -ing form.", "listen → ____", "listening", "👂"),
+    ty(4, "Write the -ing form.", "open → ____", "opening", "🔓"),
+    ty(4, "Write the -ing form.", "visit → ____", "visiting", "🏡")
+  ] };
+var IG2 = { n: "13b", t: "Adding -ing · ie → y & words ending in y", kind: "ing", suf: "ing", two: 1, ig: 1,
+  w: [["lie","lying","nằm","🛌","ie","np"],["tie","tying","buộc","🎀","ie"],["untie","untying","cởi (nút buộc)","🎁","ie","np"],
+      /* 18 từ của phiếu “ending in y and add ing” */
+      ["cry","crying","khóc","😢","y"],["study","studying","học","🎓","y"],["dirty","dirtying","làm bẩn","👕","y","np"],["carry","carrying","mang, xách","🛍️","y","np"],["spy","spying","do thám","🕵️","y"],["marry","marrying","kết hôn","💍","y"],
+      ["party","partying","tiệc tùng","🎉","y"],["reply","replying","trả lời (thư)","💌","y"],["worry","worrying","lo lắng","😟","y","np"],["dry","drying","phơi khô, làm khô","👚","y"],["bully","bullying","bắt nạt","😠","y","np"],["try","trying","cố gắng, thử","💪","y","np"],
+      ["pray","praying","cầu nguyện","🙏","vy"],["hurry","hurrying","vội vàng","🏃","y","np"],["fly","flying","bay","✈️","y"],["fry","frying","chiên, rán","🍳","y"],["tidy","tidying","dọn dẹp","🧹","y"],["bury","burying","chôn","🦴","y"],
+      /* từ bổ sung khó hơn */
+      ["copy","copying","chép","📝","y","np"],["empty","emptying","đổ hết ra","🗑️","y","np"],["multiply","multiplying","nhân (toán)","✖️","y"],["stay","staying","ở lại","🏨","vy","np"],["enjoy","enjoying","thích thú","😄","vy","np"],["obey","obeying","vâng lời","🙇","vy","np"]],
+  sen: [["I am [replying] to Grandma's letter.","💌"],["Mum is [drying] the clothes on the rack.","👚"],["Dad is [carrying] the heavy shopping bags.","🛍️"],["My sister is [studying] at university.","🎓"],["Why is the little girl [crying]?","😢"],
+        ["The man in the mask is [spying] through the window.","🕵️"],["Look! A plane is [flying] over our house.","✈️"],["The vicar is [praying] in the church.","🙏"],["My aunt is [marrying] her best friend in June.","💍"],["We were [partying] until midnight on New Year's Eve.","🎉"],
+        ["Stop [worrying] – everything will be fine.","😟"],["Dad is [frying] eggs for breakfast.","🍳"],["Please help me – I am [tidying] my bedroom.","🧹"],["The dog is [burying] a bone in the garden.","🦴"],["We are [hurrying] because we are late.","🏃"],
+        ["I am [trying] to do my best.","💪"],["He is [dirtying] his new jumper in the mud.","👕"],["The cat is [lying] in the sun.","🐈"],["Mum is [tying] a ribbon on the present.","🎀"],["Grandma is [untying] the bow on her present.","🎁"],
+        ["We are [staying] at a hotel by the sea.","🏨"],["I am [copying] the words into my book.","📝"],["Are you [enjoying] the film?","🍿"],["We are [multiplying] numbers by 10 in maths.","✖️"]],
+  xq: [
+    mc(1, "Spelling rule · Choose the right rule.", "Words ending in y: cry → crying. What do you do?", ["just add -ing", "change y to i, add -ing", "drop the y, add -ing"], 0, "😢"),
+    mc(1, "Spelling rule · Choose the right rule.", "Words ending in ie: lie → lying. What do you do?", ["change ie to y, add -ing", "just add -ing", "drop the e, add -ing"], 0, "🛌"),
+    mc(2, "Choose the correct word.", "The flowers are ____ because they have no water.", ["dying", "dieing", "diing", "dyying"], 0, "🥀"),
+    mc(2, "Choose the correct word.", "Can you help me? I'm ____ my shoelaces.", ["tying", "tieing", "tiing", "tyeing"], 0, "👟"),
+    mc(3, "Spelling rule · Think about it!", "Why don't we change y to i in “crying”?", ["Because we would get two i's: criing", "Because “cry” is a short word", "Because y is always a vowel"], 0, "🤔"),
+    mc(3, "Find the mistake · Which word is spelt WRONG?", "The baby was criing and Dad was hurrying.", ["criing", "hurrying", "baby", "Dad"], 0, "🔎"),
+    mc(3, "Find the mistake · Which word is spelt WRONG?", "Grandma is lieing on the sofa and reading.", ["lieing", "reading", "sofa", "Grandma"], 0, "🔎"),
+    mc(3, "Find the mistake · Which word is spelt WRONG?", "I am tidying my room and carring my toys.", ["carring", "tidying", "room", "toys"], 0, "🔎"),
+    mc(3, "Find the mistake · Which word is spelt WRONG?", "We are praing in church and then staying for lunch.", ["praing", "staying", "church", "lunch"], 0, "🔎"),
+    od(4, "The plane is flying over the sea", ".", "✈️"),
+    ty(4, "Write the -ing form.", "lie → ____", "lying", "🛌"),
+    ty(4, "Write the -ing form.", "untie → ____", "untying", "🎁"),
+    ty(4, "Write the -ing form.", "study → ____", "studying", "🎓"),
+    ty(4, "Write the -ing form.", "multiply → ____", "multiplying", "✖️"),
+    ty(4, "Write the -ing form.", "worry → ____", "worrying", "😟"),
+    ty(4, "Write the -ing form.", "bury → ____", "burying", "🦴")
+  ] };
+var IG3 = { n: "13c", t: "Adding -ing · double the last letter & -ic → ick", kind: "ing", suf: "ing", two: 1, ig: 1,
+  w: [["run","running","chạy","🏃","dbl"],["stop","stopping","dừng lại","🛑","dbl"],["swim","swimming","bơi","🏊","dbl"],["sit","sitting","ngồi","🪑","dbl"],["hop","hopping","nhảy lò cò","🐇","dbl","np"],["clap","clapping","vỗ tay","👏","dbl"],
+      ["shop","shopping","mua sắm","🛒","dbl"],["skip","skipping","nhảy dây","🪢","dbl"],["drop","dropping","làm rơi","💧","dbl","np"],["get","getting","lấy, nhận","📬","dbl","np"],["put","putting","đặt, để","📥","dbl","np"],["cut","cutting","cắt","✂️","dbl"],
+      ["dig","digging","đào","⛏️","dbl"],["chat","chatting","trò chuyện","💬","dbl","np"],["nod","nodding","gật đầu","🙂","dbl","np"],["trap","trapping","bẫy","🪤","dbl"],["grab","grabbing","chộp lấy","✊","dbl","np"],["win","winning","chiến thắng","🏆","dbl"],
+      ["begin","beginning","bắt đầu","🏁","dbl","np"],["forget","forgetting","quên","🤦","dbl","np"],
+      ["play","playing","chơi","⚽","wxy"],["snow","snowing","có tuyết rơi","🌨️","wxy"],["row","rowing","chèo thuyền","🚣","wxy"],["mix","mixing","trộn","🥣","wxy"],["fix","fixing","sửa chữa","🔧","wxy"],["box","boxing","đấm bốc","🥊","wxy"],
+      ["relax","relaxing","thư giãn","🛋️","wxy"],["sew","sewing","may, khâu","🪡","wxy"],
+      ["picnic","picnicking","đi dã ngoại","🧺","ic"],["panic","panicking","hoảng sợ","😱","ic"],["mimic","mimicking","bắt chước","🦜","ic"],["frolic","frolicking","nô đùa","🐑","ic","np"]],
+  sen: [["The children are [running] in the playground.","🏃"],["The bus is [stopping] at the bus stop.","🚌"],["We are [swimming] in the sea.","🏊"],["The rabbit is [hopping] across the field.","🐇"],["Everyone is [clapping] at the end of the show.","👏"],
+        ["Mum is [shopping] for new shoes.","🛒"],["The girls are [skipping] with a long rope.","🪢"],["Grandad is [digging] in the garden.","⛏️"],["Please stop [chatting] and listen.","💬"],["Our team is [winning] the match!","🏆"],
+        ["Dad is [cutting] the birthday cake.","🎂"],["The cat is [sitting] on the mat.","🐈"],["The children are [playing] in the snow.","⛄"],["Look! It's [snowing]!","🌨️"],["Mum is [mixing] the flour and eggs.","🥣"],
+        ["Dad is [fixing] my bike.","🔧"],["We are [rowing] a boat across the lake.","🚣"],["Grandma is [sewing] a button on my coat.","🪡"],["Dad is [relaxing] on the sofa.","🛋️"],["We are [picnicking] in the park today.","🧺"],
+        ["Stop [panicking] – we have lots of time!","😱"],["The parrot is [mimicking] my voice.","🦜"],["The lambs are [frolicking] in the field.","🐑"],["The race is [beginning] now!","🏁"],["I keep [forgetting] my PE kit!","🤦"]],
+  xq: [
+    mc(1, "Spelling rule · Choose the right rule.", "Short words like run, stop, swim (consonant – vowel – consonant). What do you do?", ["double the last letter, add -ing", "just add -ing", "drop the last letter, add -ing"], 0, "🏃"),
+    mc(1, "Spelling rule · Choose the right rule.", "Words ending in w, x or y (snow, mix, play). Do you double the last letter?", ["No – just add -ing", "Yes – double it", "Yes – but only for x"], 0, "⚽"),
+    mc(1, "Spelling rule · Choose the right rule.", "Words ending in -ic: picnic → picnicking. What do you do?", ["add k, then add -ing", "just add -ing", "double the c, add -ing"], 0, "🧺"),
+    mc(2, "Odd one out · Which word does NOT double the last letter?", "Choose the odd one out.", ["mixing", "running", "swimming", "sitting"], 0, "🥣"),
+    mc(2, "Odd one out · Which word does NOT double the last letter?", "Choose the odd one out.", ["snowing", "stopping", "hopping", "clapping"], 0, "🌨️"),
+    mc(2, "Odd one out · Which word does NOT double the last letter?", "Choose the odd one out.", ["jumping", "shopping", "digging", "winning"], 0, "🦘"),
+    mc(3, "Spelling rule · Think about it!", "Why does “jump” NOT double? (jump → jumping)", ["It ends in two consonants (m + p)", "It ends in a vowel", "It is a long word"], 0, "🦘"),
+    mc(3, "Spelling rule · Think about it!", "Why does “rain” NOT double? (rain → raining)", ["It has two vowels together (ai)", "It ends in n", "It is a short word"], 0, "🌧️"),
+    mc(3, "Find the mistake · Which word is spelt WRONG?", "We were runing and jumping in the park.", ["runing", "jumping", "park", "were"], 0, "🔎"),
+    mc(3, "Find the mistake · Which word is spelt WRONG?", "Dad is fixxing my bike while I am swimming.", ["fixxing", "swimming", "bike", "Dad"], 0, "🔎"),
+    mc(3, "Find the mistake · Which word is spelt WRONG?", "We are picnicing by the river.", ["picnicing", "river", "We", "are"], 0, "🔎"),
+    od(4, "The children are swimming in the pool", ".", "🏊"),
+    ty(4, "Write the -ing form.", "begin → ____", "beginning", "🏁"),
+    ty(4, "Write the -ing form.", "forget → ____", "forgetting", "🤦"),
+    ty(4, "Write the -ing form.", "panic → ____", "panicking", "😱"),
+    ty(4, "Write the -ing form.", "mimic → ____", "mimicking", "🦜"),
+    ty(4, "Write the -ing form.", "relax → ____", "relaxing", "🛋️"),
+    ty(4, "Write the -ing form.", "stop → ____", "stopping", "🛑")
+  ] };
+/* bộ trộn cho 3 bài test: đủ 3 nhóm, thêm câu hỏi quy tắc cho từng từ và câu khó */
+var IGMIX = { n: "13m", t: "Adding -ing · all the rules", kind: "ing", suf: "ing", two: 1, ig: 1,
+  w: IG1.w.concat(IG2.w, IG3.w), sen: IG1.sen.concat(IG2.sen, IG3.sen),
+  xq: IG1.xq.concat(IG2.xq, IG3.xq,
+    igRuleQs([IG1.w[0], IG1.w[17], IG1.w[23], IG1.w[25], IG1.w[44], IG2.w[0], IG2.w[1], IG2.w[3], IG2.w[9], IG2.w[15], IG3.w[0], IG3.w[2], IG3.w[5], IG3.w[20], IG3.w[23], IG3.w[28], IG3.w[29]], 2),
+    igRuleQs([IG1.w[16], IG1.w[45], IG2.w[2], IG2.w[22], IG3.w[18], IG3.w[26], IG3.w[30], IG3.w[27]], 3),
+    [
+    mc(3, "Which sentence is spelt correctly?", "Choose the correct sentence.", ["She is writing and he is running.", "She is writeing and he is runing.", "She is writing and he is runing.", "She is writting and he is running."], 0, "📝"),
+    mc(3, "Which sentence is spelt correctly?", "Choose the correct sentence.", ["The baby is crying and lying in bed.", "The baby is criing and lying in bed.", "The baby is crying and lieing in bed.", "The baby is cring and lying in bed."], 0, "👶"),
+    mc(4, "Which list is ALL correct?", "Choose the list with no mistakes.", ["making, lying, stopping, playing", "makeing, lying, stoping, playing", "making, lieing, stopping, plaing", "making, lying, stopping, playying"], 0, "✅"),
+    mc(4, "Which list is ALL correct?", "Choose the list with no mistakes.", ["picnicking, tying, swimming, mixing", "picnicing, tying, swimming, mixing", "picnicking, tieing, swiming, mixing", "picnicking, tying, swimming, mixxing"], 0, "✅"),
+    mc(4, "Same rule · Which word follows the SAME rule as “run → running”?", "Choose the word.", ["shopping", "making", "mixing", "crying"], 0, "🏃"),
+    mc(4, "Same rule · Which word follows the SAME rule as “lie → lying”?", "Choose the word.", ["tying", "trying", "flying", "playing"], 0, "🛌"),
+    mc(4, "Same rule · Which word follows the SAME rule as “picnic → picnicking”?", "Choose the word.", ["panicking", "packing", "kicking", "picking"], 0, "🧺"),
+    mc(4, "Same rule · Which word follows the SAME rule as “smile → smiling”?", "Choose the word.", ["sharing", "seeing", "sitting", "saying"], 0, "😊"),
+    mc(4, "Find the mistake · Which word is spelt WRONG?", "We were swimming, then hurrying home and makeing tea.", ["makeing", "swimming", "hurrying", "home"], 0, "🔎"),
+    mc(4, "Find the mistake · Which word is spelt WRONG?", "The lambs are frolicking while the dog is diging.", ["diging", "frolicking", "lambs", "while"], 0, "🔎"),
+    ty(4, "Write the -ing form.", "hop → ____", "hopping", "🐇"),
+    ty(4, "Write the -ing form.", "hope → ____", "hoping", "🤞"),
+    ty(4, "Write the -ing form.", "tie → ____", "tying", "🎀"),
+    ty(4, "Write the -ing form.", "dry → ____", "drying", "👚"),
+    ty(4, "Write the -ing form.", "sew → ____", "sewing", "🪡"),
+    ty(4, "Write the -ing form.", "picnic → ____", "picnicking", "🧺")
+  ]) };
+[IG1, IG2, IG3].forEach(function (u) { u.w.forEach(function (w) { IGW[w[0]] = 1; IGW[w[1]] = 1; }); });
+IGW.hope = 1; IGW.hoping = 1; IGW.die = 1; IGW.dying = 1;
+var GAMES13 = [
+  { n: 1, skin: "fish", name: "Game 1 · Câu cá · just add -ing & drop the e (25 câu)", plan: [[10, 1], [8, 2], [5, 3], [2, 4]], cover: 1 },
+  { n: 2, skin: "path", name: "Game 2 · Phiêu lưu · ie → y & words ending in y (30 câu)", plan: [[10, 1], [9, 2], [7, 3], [4, 4]], src: "g2", cover: 1 },
+  { n: 3, skin: "boss", name: "Game 3 · Đấu trùm · double the last letter & -ic → ick (30 câu)", plan: [[8, 1], [8, 2], [8, 3], [6, 4]], src: "g3", cover: 1 },
+  { n: 4, skin: "tug", name: "📝 Test 1 · Dễ – trộn mọi quy tắc (30 câu)", plan: [[14, 1], [10, 2], [6, 3]], test: true, src: "mix", cover: 1, xq: { 1: 2, 2: 3, 3: 1 } },
+  { n: 5, skin: "tug", name: "📝 Test 2 · Vừa – trộn mọi quy tắc (30 câu)", plan: [[6, 1], [10, 2], [10, 3], [4, 4]], test: true, src: "mix", cover: 1, xq: { 2: 4, 3: 4, 4: 1 } },
+  { n: 6, skin: "tug", name: "📝 Test 3 · Khó – trộn mọi quy tắc (30 câu)", plan: [[4, 2], [12, 3], [14, 4]], test: true, src: "mix", cover: 1, xq: { 2: 2, 3: 7, 4: 7 } }
+];
+U.forEach(function (u) { if (u.n === 13) { u.w = IG1.w; u.sen = IG1.sen; u.xq = IG1.xq; u.games = GAMES13; u.g2 = IG2; u.g3 = IG3; u.mix = IGMIX; } });
 /* { pass: "same" } = dùng lại đoạn đọc của câu trước */
 function samePass(list) { var lp = ""; list.forEach(function (q) { if (q.pass === "same") q.pass = lp; else if (q.pass) lp = q.pass; }); }
 function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -683,6 +847,19 @@ function build(u, g) {
       if (pl[0] === "read") { out = out.concat(readQs(u)); return; }
       var pool = shuffle(P[pl[1]], rng("ss|" + u.n + "|test|" + pl[1])), got = [];
       pool.forEach(function (q) { if (got.length < pl[0] && !used[base(q)]) { got.push(q); used[base(q)] = 1; } });
+      pool.forEach(function (q) { if (got.length < pl[0] && got.indexOf(q) < 0) got.push(q); });
+      out = out.concat(got);
+    });
+  }
+  else if (g.cover) {
+    var used2 = {}, b2 = function (q) { return String(q.word).replace(/^(type-|s-|t-|m2?-)/, ""); };
+    g.plan.forEach(function (pl) {
+      var pool = P[pl[1]], d = pl[1]; while (!pool.length && --d >= 1) pool = P[d];
+      pool = shuffle(pool, rng("ss|" + u.n + "|" + g.n + "|" + pl[1])); var got = [];
+      /* g.xq = { cấp: số câu } – lấy trước bấy nhiêu câu soạn tay ở cấp đó */
+      var nx = (g.xq && g.xq[pl[1]]) || 0;
+      pool.forEach(function (q) { if (nx > 0 && /^xq/.test(q.word) && !used2[b2(q)]) { got.push(q); used2[b2(q)] = 1; nx--; } });
+      pool.forEach(function (q) { if (got.length < pl[0] && !used2[b2(q)]) { got.push(q); used2[b2(q)] = 1; } });
       pool.forEach(function (q) { if (got.length < pl[0] && got.indexOf(q) < 0) got.push(q); });
       out = out.concat(got);
     });
