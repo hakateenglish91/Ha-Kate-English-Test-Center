@@ -48,6 +48,7 @@ a{color:var(--accent)}
 .strip .wrap{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;padding-block:7px}
 .strip b{color:var(--sun)}
 .strip .sp{margin-left:auto}
+@media (max-width:620px){.strip{font-size:.8rem}.strip .wrap{justify-content:center;gap:2px 12px;padding-block:5px}.strip .sp{margin-left:0}.strip .wrap>span:nth-child(2),.strip .wrap>span:nth-child(4){display:none}.units,body.kid .units{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}body.kid .unit{min-height:104px;padding:11px 10px 10px}}
 header.top{position:sticky;top:0;z-index:5;background:var(--sheet);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-block:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
@@ -101,6 +102,10 @@ main.wrap{padding-block:24px 56px;min-height:60vh}
 .fhead{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 .fhead .tag{font-family:var(--font-display);font-weight:800;background:var(--fb);color:var(--fi);border-radius:12px;padding:6px 14px;font-size:1.05rem}
 .fhead h1{font-size:clamp(1.5rem,4vw,2rem)}
+.qtests{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 18px;padding:12px 14px;border-radius:18px;background:#fff;border:2px dashed var(--fa,#f0e3c4)}
+.qtests b{font-family:var(--font-display);color:#2b2d42;margin-right:4px}
+.qtests a{text-decoration:none;font-weight:800;font-size:.88rem;color:var(--fi);background:var(--fb);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.qtests a:hover{filter:brightness(.95)}
 .tlist{display:grid;gap:10px}
 .trow{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;background:var(--sheet);border:1px solid var(--line);border-left:6px solid var(--fa);border-radius:14px;padding:14px 16px}
 .trow .grow{flex:1 1 260px;min-width:0}
@@ -235,7 +240,7 @@ a.uact{cursor:pointer;transition:transform .15s} a.uact:hover{transform:translat
 .fc-mini small{color:var(--muted);font-weight:700;font-size:.8rem}
 .brandlogo{flex:none;height:44px;width:auto;display:block}
 </style>
-<link rel="stylesheet" href="games.css?v=7">
+<link rel="stylesheet" href="games.css?v=8">
 <link rel="stylesheet" href="quiz.css?v=8">
 </head>
 <body>
@@ -270,6 +275,7 @@ a.uact{cursor:pointer;transition:transform .15s} a.uact:hover{transform:translat
 <section id="vFolder" hidden>
   <div class="crumbs"><a href="#" data-go="home" target="_self">Bài kiểm tra</a> / <span id="fCrumb"></span></div>
   <div class="fhead" id="fHead"></div>
+  <div class="qtests" id="fQuick" hidden></div>
   <div class="fbooks" id="fBooks"></div>
   <div class="sec-h" id="fTestsH" hidden><h2>Bài kiểm tra</h2></div>
   <div class="tlist" id="fList"></div>
@@ -394,6 +400,10 @@ function renderFolder(k){
   $("fList").className="tlist k"+f.c;
   $("fList").innerHTML=list.length?list.map(function(t){return '<div class="trow"><div class="grow"><h3>'+esc(t.title)+'</h3><div class="facts"><span>'+t.q.length+' câu</span><span>'+t.minutes+' phút</span>'+(t.parts.length>1?'<span>'+t.parts.map(function(p){return esc(p.t)}).join(" · ")+'</span>':"")+'</div></div><a class="btn" data-go="test" data-arg="'+esc(t.id)+'" target="_self" href="#">Làm bài</a></div>'}).join("")
     :(books.length?'':'<div class="empty">Thư mục '+esc(f.n)+' chưa có bài. Cô sẽ sớm thêm bài vào đây.</div>');
+  var inU=books.length?TESTS.filter(function(t){return t.folder===k&&list.indexOf(t)<0}):[];
+  inU.sort(function(a,b){var ra=reviewOf(a),rb=reviewOf(b),na=ra?ra.b+.5:+unitNo(a)||0,nb=rb?rb.b+.5:+unitNo(b)||0;return na-nb});
+  $("fQuick").className="qtests k"+f.c; $("fQuick").hidden=!inU.length;
+  $("fQuick").innerHTML=inU.length?'<b>📝 Bài test:</b>'+inU.map(function(t){var r=reviewOf(t);return '<a data-go="test" data-arg="'+esc(t.id)+'" target="_self" href="#">'+(r?'⭐ Review U'+r.a+'–'+r.b:'Unit '+esc(unitNo(t)))+'</a>'}).join(""):"";
   renderBooks(k,f,books,list.length);
 }
 function renderBooks(k,f,books,nt){
@@ -597,7 +607,7 @@ run("getData").then(function(d){
 })();
 </script>
 <script src="gspec.js?v=7"></script>
-<script src="gui.js?v=10"></script>
+<script src="gui.js?v=11"></script>
 <script src="supersonic.js?v=6"></script>
 <script src="tools.js?v=2"></script>
 <script src="media.js?v=1"></script>

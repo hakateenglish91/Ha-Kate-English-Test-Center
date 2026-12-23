@@ -309,14 +309,14 @@ if (!box) return;
 box.innerHTML = '<a class="galcard" data-go="gallery" href="#" target="_self"><span class="gal-ic">📸</span><span class="gal-t"><b>Gallery lớp học</b><span>Ảnh &amp; video các lớp của cô Hà Kate</span></span><span class="gal-th" id="galTh"><span class="spin"></span></span><span class="btn small sun">Xem ▶</span></a>';
 galLoad().then(function (L) {
 var th = $("galTh"); if (!th) return;
-th.innerHTML = L.length ? L.slice(0, 4).map(function (f) { return '<img src="' + thumb(f, 200) + '" alt="" loading="lazy">' + (f.t === "vid" ? '<i class="pl">▶</i>' : ""); }).join("") : '<em>Sắp có ảnh</em>';
+th.innerHTML = L.length ? L.slice(0, 4).map(function (f) { return '<span class="gt' + (f.t === "vid" ? ' vid' : '') + '"><img src="' + thumb(f, 200) + '" alt="">' + (f.t === "vid" ? '<i class="pl">▶</i>' : "") + '</span>'; }).join("") : '<em>Sắp có ảnh</em>';
 });
 }
 function galView(box) {
 box.innerHTML = '<div class="loading"><span class="spin"></span>Đang tải ảnh…</div>';
 galLoad().then(function (L) {
 if (!L.length) { box.innerHTML = '<div class="empty">Gallery chưa có ảnh. Cô thêm ảnh/video vào thư mục Google Drive <b>“Ha Kate Gallery”</b> là trang tự hiện.</div>'; return; }
-box.innerHTML = '<div class="galgrid">' + L.map(function (f, i) { return '<button class="galitem" type="button" data-i="' + i + '"><img src="' + thumb(f, 600) + '" alt="' + esc(f.n) + '" loading="lazy">' + (f.t === "vid" ? '<span class="pl">▶</span>' : "") + (f.n ? '<span class="cap">' + esc(f.n) + "</span>" : "") + "</button>"; }).join("") + '</div><div class="lightbox" id="galLb" hidden></div>';
+box.innerHTML = '<div class="galgrid">' + L.map(function (f, i) { return '<button class="galitem' + (f.t === "vid" ? ' vid' : '') + '" type="button" data-i="' + i + '"><img src="' + thumb(f, 600) + '" alt="' + esc(f.n) + '" loading="lazy">' + (f.t === "vid" ? '<span class="pl">▶</span>' : "") + (f.n ? '<span class="cap">' + esc(f.n) + "</span>" : "") + "</button>"; }).join("") + '</div><div class="lightbox" id="galLb" hidden></div>';
 Array.prototype.forEach.call(box.querySelectorAll(".galitem"), function (b) { b.onclick = function () { open(+b.getAttribute("data-i")); }; });
 function open(i) {
 var f = L[i], lb = $("galLb");
@@ -325,6 +325,7 @@ lb.hidden = false;
 lb.querySelector(".lb-x").onclick = function () { lb.hidden = true; lb.innerHTML = ""; };
 if (L.length > 1) { lb.querySelector(".lb-p").onclick = function () { open((i - 1 + L.length) % L.length); }; lb.querySelector(".lb-n").onclick = function () { open((i + 1) % L.length); }; }
 lb.onclick = function (e) { if (e.target === lb) { lb.hidden = true; lb.innerHTML = ""; } };
+document.onkeydown = function (e) { if (lb.hidden) return; if (e.key === "Escape") { lb.hidden = true; lb.innerHTML = ""; } else if (L.length > 1 && e.key === "ArrowLeft") open((i - 1 + L.length) % L.length); else if (L.length > 1 && e.key === "ArrowRight") open((i + 1) % L.length); };
 }
 });
 }
