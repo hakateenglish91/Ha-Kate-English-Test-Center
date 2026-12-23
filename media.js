@@ -229,3 +229,141 @@ function inject() {
 function start() { var box = $("uActs"); if (!box) return; new MutationObserver(inject).observe(box, { childList: true }); inject(); }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* ===== DANH SÁCH HỌC SINH – chọn tên khi làm bài test / chơi game =====
+   Thêm / sửa học sinh: mỗi dòng là "Tên tiếng Việt | Tên tiếng Anh | Lớp".
+   Chưa có tên tiếng Anh thì để trống ở giữa. Học nhiều lớp thì ghi cách nhau bằng dấu cách: G6 G5.
+   Mã lớp: Kinder G1 G2 G3 G4 G5 G6 G7 B1 B2 SS (Supersonic). */
+(function () {
+"use strict";
+var DS = [
+  "Ngọc Diệp | Daisy | G1",
+  "Thanh Vân | Vikky | G1",
+  "Phương Chi | Cin | G1",
+  "Thùy Dương | Cherry | G1",
+  "Gia Huy | Henry | Kinder",
+  "Minh Anh | Mia | G1",
+  "Hoàng Phúc | Peter | G1",
+  "Khánh Ly | Lily | G1",
+  "Nguyên Khôi | Ken | G1",
+  "Anh Khôi | Kairo | G2",
+  "Gia Như | Mia | G2",
+  "Duy Khoa | Kai | G2",
+  "Cát Tiên | Sam | G2",
+  "Xuân Kiên | Ken | G2",
+  "Bảo Thanh | Tina | G2",
+  "Bảo Tâm | Tara | G2",
+  "Đăng Khôi | Kevin | G2",
+  "Đăng Dương | Danny | G2",
+  "Mỹ Hằng | Hana | G2",
+  "Bảo An | Amber | G2",
+  "Hoài An | Angela | G2",
+  "Hải Đăng |  | G2",
+  "Minh Khôi | Louis | G2",
+  "Thanh Hương | Hope | G2",
+  "Tôn Hưng | Harvey | G5",
+  "Gia Hân | Hana | G5",
+  "Minh Anh | Amelia | G6 G5",
+  "Minh Sang | Samuel | G7 G6 G5",
+  "Khánh Linh | Klara | G5",
+  "Thế Sơn | Simon | G3",
+  "An Yên | Yoona | G3",
+  "Khánh Vy | Olivia | G3",
+  "Thảo Chi | Tracy | G3",
+  "Khôi Nguyên | Kingston | G3",
+  "Tuấn Khang | Kai | G3",
+  "Thảo Tiên | Tiana | G3",
+  "Bội Linh | Bailey | G3",
+  "Anh Kiệt | Kane | G3",
+  "Công Phúc | Faris | G3",
+  "Anh Thư | Tiara | G3",
+  "Ngọc Linh | Liliana | G4",
+  "Quang Đăng | David | G4",
+  "Mai Anh | Maya | G4",
+  "Hải Đăng | Dustin | G4",
+  "Minh Đức | Daniel | G4",
+  "Huyền Anh | Hannah | G4",
+  "Hà Trang | Tracy | Kinder",
+  "Phúc Nguyên | Nick | Kinder",
+  "Nhật Kiên | Ken | Kinder",
+  "Phúc Minh | Mike | Kinder",
+  "Bảo Anh | Bella | Kinder",
+  "Linh Đan | Linda | Kinder",
+  "Trúc Linh | Stella | Kinder",
+  "Anh Vũ | Vincenzo | Kinder",
+  "Minh Khang | Kevin | Kinder",
+  "Anh Khoa | Luca | Kinder",
+  "Tú Anh | Lisa | Kinder",
+  "Minh Khuê |  | B1",
+  "Nhật Nam |  | B1",
+  "Mít |  | SS"
+];
+var SO_AN_DANH = 20;
+var LOP = [["kinder", "Kinder"], ["g1", "G1"], ["g2", "G2"], ["g3", "G3"], ["g4", "G4"], ["g5", "G5"], ["g6", "G6"], ["g7", "G7"], ["b1", "B1"], ["b2", "B2"], ["ss", "Supersonic"]];
+
+var HS = DS.map(function (s) {
+  var p = s.split("|").map(function (t) { return t.trim(); });
+  return { n: p[1] ? p[0] + " - " + p[1] : p[0], c: (p[2] || "").toLowerCase().split(/\s+/).filter(Boolean) };
+});
+var AN = []; for (var i = 1; i <= SO_AN_DANH; i++) AN.push("Ẩn danh " + i);
+var $ = function (id) { return document.getElementById(id); };
+function tenLop(k) { for (var i = 0; i < LOP.length; i++) if (LOP[i][0] === k) return LOP[i][1]; return ""; }
+function timHS(n) { return HS.filter(function (h) { return h.n === n; })[0]; }
+function coTen(n) { return !!timHS(n) || AN.indexOf(n) >= 0; }
+/* lớp ghi vào kết quả: ưu tiên lớp đang mở nếu học sinh học lớp đó */
+function lopCua(n, k) { var h = timHS(n); if (!h) return tenLop(k); return tenLop(h.c.indexOf(k) >= 0 ? k : h.c[0]); }
+function nhom(sel, ten, ds) {
+  if (!ds.length) return; var g = document.createElement("optgroup"); g.label = ten;
+  ds.forEach(function (n) { var o = document.createElement("option"); o.value = n; o.textContent = n; g.appendChild(o); });
+  sel.appendChild(g);
+}
+function dienDS(sel, k) {
+  sel.innerHTML = '<option value="">– Bấm để chọn tên –</option>';
+  var tr = HS.filter(function (h) { return h.c.indexOf(k) >= 0; });
+  nhom(sel, tenLop(k), tr.map(function (h) { return h.n; }));
+  LOP.forEach(function (l) {
+    if (l[0] !== k) nhom(sel, l[1], HS.filter(function (h) { return h.c[0] === l[0] && tr.indexOf(h) < 0; }).map(function (h) { return h.n; }));
+  });
+  nhom(sel, "Ẩn danh", AN);
+}
+/* ô nhập cũ được giấu đi và vẫn giữ giá trị, nên phần chấm điểm / gửi kết quả không phải đổi */
+function gan(inp, cls, err, k, giuTen) {
+  if (!inp) return;
+  var id = inp.id + "Sel", sel = $(id);
+  if (!sel) {
+    sel = document.createElement("select"); sel.id = id; sel.className = "hs-sel";
+    inp.parentNode.insertBefore(sel, inp.nextSibling); inp.style.display = "none";
+    if (inp.parentNode.tagName === "LABEL") inp.parentNode.htmlFor = id;
+    if (err) err.textContent = "Con chọn tên của mình trong danh sách nhé. Không thấy tên thì chọn Ẩn danh.";
+    sel.addEventListener("change", function () {
+      inp.value = sel.value; if (cls) cls.value = sel.value ? lopCua(sel.value, sel.getAttribute("data-k")) : "";
+      if (err && sel.value) err.hidden = true;
+    });
+  }
+  sel.setAttribute("data-k", k); dienDS(sel, k);
+  if (coTen(inp.value)) { sel.value = inp.value; if (cls) cls.value = lopCua(inp.value, k); }
+  else { sel.value = ""; if (!giuTen) { inp.value = ""; if (cls) cls.value = ""; } }
+}
+function test() {
+  var cr = $("exCrumb"); if (!cr) return;
+  gan($("sName"), $("sClass"), $("startErr"), cr.getAttribute("data-arg") || "", $("startCard").hidden);
+}
+function game() {
+  if (!$("gName") || $("gNameSel")) return;
+  var m = location.hash.match(/^#\/?play\/([^~]+)~/);
+  gan($("gName"), $("gCls"), $("gErr"), m ? decodeURIComponent(m[1]) : "", false);
+}
+function start() {
+  var s = document.createElement("style");
+  s.textContent = ".hs-sel{display:block;width:100%;min-height:48px;box-sizing:border-box;font:inherit;font-size:16px;font-weight:700;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--sheet);color:var(--ink);cursor:pointer}.hs-sel:focus{outline:3px solid var(--accent);outline-offset:1px}";
+  document.head.appendChild(s);
+  if ($("exTitle")) new MutationObserver(test).observe($("exTitle"), { childList: true });
+  if ($("playBox")) new MutationObserver(game).observe($("playBox"), { childList: true });
+  test(); game();
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("#startBtn,#gGo,#changeWho"); if (!b) return;
+    var x = $(b.id === "gGo" ? "gNameSel" : "sNameSel"); if (x && !x.value) x.focus();
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
